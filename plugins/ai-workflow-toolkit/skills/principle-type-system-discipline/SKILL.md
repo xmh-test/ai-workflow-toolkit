@@ -1,9 +1,7 @@
 ---
 name: principle-type-system-discipline
-description: "【通用】设计接口和类型时限制非法状态，覆盖全部合法分支。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "设计接口和类型时限制非法状态，覆盖全部合法分支"
 ---
-
-**通用 · 类型约束**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Type System Discipline
 

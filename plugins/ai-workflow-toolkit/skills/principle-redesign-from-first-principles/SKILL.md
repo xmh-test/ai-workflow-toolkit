@@ -1,9 +1,7 @@
 ---
 name: principle-redesign-from-first-principles
-description: "【通用】需求改变时检查旧前提是否仍成立，比较从头设计的结构。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "需求改变时检查旧前提是否仍成立，比较从头设计的结构"
 ---
-
-**通用 · 从第一性原理重新设计**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Redesign From First Principles
 

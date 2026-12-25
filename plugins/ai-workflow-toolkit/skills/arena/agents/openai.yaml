@@ -1,6 +1,6 @@
 interface:
-  display_name: "多方案评选 · 依赖"
-  short_description: "【依赖】为相同任务产生独立候选，匿名比较并整合经验证的优点"
+  display_name: "多方案评选"
+  short_description: "为相同任务产生独立候选，匿名比较并整合经验证的优点"
   default_prompt: "使用 $ai-workflow-toolkit:arena 为相同任务产生独立候选，匿名比较并整合经验证的优点。"
 policy:
   allow_implicit_invocation: false

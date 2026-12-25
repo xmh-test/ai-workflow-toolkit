@@ -32,13 +32,15 @@ python3 tools/build.py
 
 | 变化 | 维护位置和处理方法 |
 |---|---|
-| 上游新增或删除技能、流程 | 更新 `src/catalog.tsv`，明确工具条件。流程要同步添加或移除 `src/playbooks/对应名称.md` |
+| 上游新增或删除技能、流程 | 更新 `src/catalog.csv`，明确工具条件和改动说明。流程要同步添加或移除 `src/playbooks/对应名称.md` |
 | 原文技能正文更新 | 核对权限、软件、命令、链接和运行时假设。未加适配的正文会从快照读取 |
 | 已适配技能变动 | 对照差异，人工合入 `src/adapters/技能名.md`，保留本地决策。原版不会覆盖同名适配 |
 | 流程更新 | 逐个对照 `src/playbooks/`，尤其核对授权、工具和真实验证 |
 | 配套脚本或参考资料更新 | 检查 `tools/build.py` 的 `ship` 选择规则、依赖、执行位与下载行为。`bundled-assets` 表示随包资源集发生变化 |
 | 本地要定制某个原文技能 | 在 `src/adapters/` 增加同名 Markdown 正文，不放 YAML。描述和条件在清单维护 |
 | 插件发版 | 更新 `src/manifest.json` 的本地版本，必要时同步说明与用例。上游版本始终从锁文件读取 |
+
+[源表](../src/catalog.csv) 的 `purpose` 控制入口说明。`level`、`needs`、`upstream`、`probes` 仅用于 CSV 清单和按需查询。`change` 记录相对上游的改动，正文完全一致时可留空。对原文补充执行提示的逻辑在 `tools/build.py` 的 `render_row` 和 `NOTES`。构建时按正文实际差异分类，重新生成 `docs/tools.csv` 与安装目录的 `TOOLS.csv`，两份内容相同。同步时也要核对 [未注册组件附表](../src/extras.csv)。
 
 `src/reviewed.json` 对上游每个技能、流程和随包资源集分别留有校验值。首次构建列出需要审查的键名并停止。只在核对后传入本次变化的完整键名集合，例如仅有 reflect 和 eval 发生变化时执行以下命令。
 

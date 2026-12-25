@@ -7,7 +7,7 @@ import os
 import json
 import re
 from upstream import ROOT, PLAY, SKILL, digest, names, read, require, check_name
-from catalog import render_md, render_html
+from catalog import render_md, render_html, read_table
 
 NAME = 'ai-workflow-toolkit'
 PREFIX = 'plugins/' + NAME + '/'
@@ -32,17 +32,12 @@ def dump(value):
     return json.dumps(value, indent=2, ensure_ascii=False) + '\n'
 
 
-def table(file):
-    with file.open(encoding='utf-8', newline='') as f:
-        return list(csv.DictReader(f, delimiter='\t'))
-
-
 def read_catalog(files):
-    rows = table(SRC / 'catalog.tsv')
+    rows = read_table(SRC / 'catalog.csv')
     expected = set(names(files, SKILL)) | set(names(files, PLAY))
     got = {r['key'] for r in rows}
     require(got == expected and len(rows) == len(expected),
-            '技能或流程增删，需维护 src/catalog.tsv ' + str(sorted(got ^ expected)))
+            '技能或流程增删，需维护 src/catalog.csv ' + str(sorted(got ^ expected)))
     for r in rows:
         key = r['key']
         play = r['group'] == '流程'
@@ -53,10 +48,10 @@ def read_catalog(files):
                 '清单字段不完整 ' + key)
         r['path'] = path
         r['kind'] = '流程' if play else '技能'
-        r['mode'] = '适配' if play or (SRC / 'adapters' / (key + '.md')).is_file() else '原文'
+        r['adapted'] = play or (SRC / 'adapters' / (key + '.md')).is_file()
     for directory, kind in [('playbooks', '流程'), ('adapters', '技能')]:
         actual = {x.stem for x in (SRC / directory).glob('*.md')}
-        expected = {r['key'] for r in rows if r['kind'] == kind and r['mode'] == '适配'}
+        expected = {r['key'] for r in rows if r['kind'] == kind and r['adapted']}
         require(actual == expected, '检查本地适配文件 ' + str(sorted(actual ^ expected)))
     return rows
 
@@ -101,32 +96,37 @@ def render_index(rows, kind):
 def render_row(r, src, rows):
     key = r['key']
     play = r['kind'] == '流程'
-    mode = r['mode']
-    if mode == '适配':
+    if r['adapted']:
         directory = 'playbooks' if play else 'adapters'
         body = (SRC / directory / (key + '.md')).read_text(encoding='utf-8')
         if key == 'poteto-mode':
             for name in ('principles', 'playbooks'):
                 body = body.replace('{{' + name + '}}', render_index(rows, name))
         body = body.replace('{{source}}', r['url'])
-    else:
-        body = src.split('---\n', 2)[2]
-    badge = f"**{r['level']} · {r['title']}**　{r['needs']}"
     if play:
-        return f"# {r['title']}\n\n{badge}\n\n" + body.strip() + '\n', None
+        r['mode'] = '流程改写'
+        return f"# {r['title']}\n\n" + body.strip() + '\n', None
     require(re.search(r'^name:\s*' + re.escape(key) + r'\s*$', src, re.M), '上游名称变化 ' + key)
-    description = '【' + r['level'] + '】' + r['purpose'] + '。' + r['needs']
-    front = '---\nname: ' + key + '\ndescription: ' + json.dumps(description, ensure_ascii=False) + '\n---\n'
-    header = badge + '\n\n'
+    original = src.split('---\n', 2)[2]
+    front = '---\nname: ' + key + '\ndescription: ' + json.dumps(r['purpose'], ensure_ascii=False) + '\n---\n'
+    header = ''
     if key in {'ketchup', 'ketchup-video', 'create-formal-verification-skill', 'maintain-formal-verification-skill'}:
         header += '原文中的斜杠技能名请按同插件相对路径读取，或在 Codex 用 `$ai-workflow-toolkit:技能名` 指定。可视化工具按可用性选用。\n\n'
     if key in NOTES:
         header += NOTES[key] + '\n\n'
+    if r['adapted']:
+        body = '\n' + header + body.strip() + '\n'
+    elif header:
+        body = '\n' + header.rstrip() + '\n' + original
+    else:
+        body = original
+    r['mode'] = ('仅改入口' if body == original else
+                 '补充提示' if body.endswith(original) else '正文改写')
     implicit = not bool(re.search(r'^disable-model-invocation:\s*true\s*$', src, re.M))
-    short = '【' + r['level'] + '】' + r['purpose']
+    short = r['purpose']
     if len(short) < 25:
         short += '。查看适用场景和验证方法'
-    title = r['title'] + ' · ' + r['level']
+    title = r['title']
     # JSON strings are valid quoted YAML scalars.
     ui = 'interface:\n' + ''.join(
         f'  {k}: {json.dumps(v, ensure_ascii=False)}\n' for k, v in (
@@ -134,7 +134,7 @@ def render_row(r, src, rows):
             ('default_prompt', '使用 $' + NAME + ':' + key + ' ' + r['purpose'] + '。')))
     ui += 'policy:\n  allow_implicit_invocation: ' + str(implicit).lower() + '\n'
     r['implicit'] = implicit
-    return front + '\n' + header + body.strip() + '\n', ui
+    return front + body, ui
 
 
 def render(lock, files, rows):
@@ -154,28 +154,34 @@ def render(lock, files, rows):
         path = r['path']
         r['url'] = base + path
         body, ui = render_row(r, files[path][0].decode(), rows)
+        if r['mode'] == '仅改入口':
+            r['change'] = '保留上游正文，仅调整中文说明和 Codex 调用配置。'
+        require(r['change'], '请在 src/catalog.csv 补充具体改动 ' + r['key'])
         add(PREFIX + path, body)
         if ui is not None:
             add(PREFIX + 'skills/' + r['key'] + '/agents/openai.yaml', ui)
     for path, (data, mode) in sorted(files.items()):
         if ship(path):
             add(PREFIX + path, data, mode)
-    extras = table(SRC / 'extras.tsv')
-    add(PREFIX + 'TOOLS.md', render_md(rows, lock, extras))
-    add(PREFIX + 'catalog.json', dump(rows))
-    add('docs/tools.html', render_html(rows, lock, extras))
-    add('docs/tools.csv', '\ufeff' + make_csv(rows))
+    fields = ('kind', 'group', 'title', 'key', 'purpose', 'path', 'url', 'implicit')
+    index = [{k: r[k] for k in fields if k in r} for r in rows]
+    add(PREFIX + 'TOOLS.md', render_md(index, lock))
+    add(PREFIX + 'catalog.json', dump(index))
+    add('docs/tools.html', render_html(rows, lock))
+    sheet = '\ufeff' + make_csv(rows)
+    add('docs/tools.csv', sheet)
+    add(PREFIX + 'TOOLS.csv', sheet)
     return out
 
 
 def make_csv(rows):
     buf = io.StringIO(newline='')
     writer = csv.writer(buf)
-    writer.writerow(['类型', '分组', '名称', '标识', '依赖级别', '用途', '本版条件', '上游工具与差异',
-                     '候选命令', '正文', '原文固定链接'])
+    writer.writerow(['类型', '分组', '名称', '标识', '改动范围', '具体改动', '依赖级别', '本版条件',
+                     '上游工具与差异', '候选命令', '用途', '原文固定链接'])
     for r in rows:
-        writer.writerow([r[k] for k in ('kind','group','title','key','level','purpose','needs',
-                                        'upstream','probes','mode','url')])
+        writer.writerow([r[k] for k in ('kind','group','title','key','mode','change','level',
+                                        'needs','upstream','probes','purpose','url')])
     return buf.getvalue()
 
 

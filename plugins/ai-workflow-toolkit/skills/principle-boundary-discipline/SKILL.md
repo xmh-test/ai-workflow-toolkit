@@ -1,9 +1,7 @@
 ---
 name: principle-boundary-discipline
-description: "【通用】在配置、命令行及外部输入边界处理校验和错误。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "在配置、命令行及外部输入边界处理校验和错误"
 ---
-
-**通用 · 边界校验**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Boundary Discipline
 

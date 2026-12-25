@@ -1,9 +1,7 @@
 ---
 name: reframe
-description: "【依赖】从相邻领域找到专业术语，核查出处并重写需求。完整结果需要可访问的原始文献或网页检索。无法打开时省略未核实的引文"
+description: "从相邻领域找到专业术语，核查出处并重写需求"
 ---
-
-**依赖 · 核实专业术语**　完整结果需要可访问的原始文献或网页检索。无法打开时省略未核实的引文
 
 Teach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.
 

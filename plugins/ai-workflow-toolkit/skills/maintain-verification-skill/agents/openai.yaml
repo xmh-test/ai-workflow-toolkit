@@ -1,6 +1,6 @@
 interface:
-  display_name: "维护项目验证技能 · 依赖"
-  short_description: "【依赖】对照源码和真实运行记录修正功能索引与执行路径"
+  display_name: "维护项目验证技能"
+  short_description: "对照源码和真实运行记录修正功能索引与执行路径。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:maintain-verification-skill 对照源码和真实运行记录修正功能索引与执行路径。"
 policy:
   allow_implicit_invocation: false

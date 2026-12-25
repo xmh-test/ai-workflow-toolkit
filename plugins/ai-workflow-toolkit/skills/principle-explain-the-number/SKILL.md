@@ -1,9 +1,7 @@
 ---
 name: principle-explain-the-number
-description: "【通用】发布数据前确认限制因素、测量对象和潜在干扰。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "发布数据前确认限制因素、测量对象和潜在干扰"
 ---
-
-**通用 · 解释测量结果**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Explain the Number
 

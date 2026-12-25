@@ -1,6 +1,6 @@
 interface:
-  display_name: "通俗改写 · 通用"
-  short_description: "【通用】把上一条答复换成简明易懂的表达。查看适用场景和验证方法"
+  display_name: "通俗改写"
+  short_description: "把上一条答复换成简明易懂的表达。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:bro 把上一条答复换成简明易懂的表达。"
 policy:
   allow_implicit_invocation: false

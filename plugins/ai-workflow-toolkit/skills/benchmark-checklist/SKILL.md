@@ -1,9 +1,7 @@
 ---
 name: benchmark-checklist
-description: "【按需】审查性能数据、限制因素、误差及端到端意义。有记录即可审阅，重测按平台选择性能工具"
+description: "审查性能数据、限制因素、误差及端到端意义"
 ---
-
-**按需 · 基准测量复核**　有记录即可审阅，重测按平台选择性能工具
 
 # Benchmark checklist
 

@@ -5,9 +5,10 @@ import json
 from pathlib import Path
 import shutil
 import sys
+from catalog import read_table
 
 
-CATALOG = Path(__file__).resolve().parents[1] / 'plugins/ai-workflow-toolkit/catalog.json'
+CATALOG = Path(__file__).resolve().parents[1] / 'src/catalog.csv'
 LIMITS = '只查 PATH，不运行任何命令。候选命令可互为替代或属于上游，不代表全部必需。版本、权限、模型、服务和运行结果仍需单独核验。'
 
 
@@ -20,7 +21,7 @@ def lookup(rows, query, level):
                                                          'upstream', 'probes')).casefold()]
     for row in matched:
         cmds = [s for s in row['probes'].split(',') if s]
-        yield dict(key=row['key'], title=row['title'], kind=row['kind'], level=row['level'],
+        yield dict(key=row['key'], title=row['title'], kind='流程' if row['group'] == '流程' else '技能', level=row['level'],
                    needs=row['needs'], upstream=row['upstream'],
                    path={s: bool(shutil.which(s)) for s in cmds})
 
@@ -31,7 +32,7 @@ def main():
     parser.add_argument('--level', choices=['通用', '按需', '依赖', '平台'])
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    matches = list(lookup(json.loads(CATALOG.read_bytes()), args.query, args.level))
+    matches = list(lookup(read_table(CATALOG), args.query, args.level))
     if args.json:
         print(json.dumps(dict(note=LIMITS, matches=matches), ensure_ascii=False, indent=2))
     else:

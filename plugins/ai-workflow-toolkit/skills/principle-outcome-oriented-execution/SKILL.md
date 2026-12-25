@@ -1,9 +1,7 @@
 ---
 name: principle-outcome-oriented-execution
-description: "【通用】分阶段迁移时对齐目标状态，避免短命的过渡代码。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "分阶段迁移时对齐目标状态，避免短命的过渡代码"
 ---
-
-**通用 · 围绕目标推进**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Outcome-Oriented Execution
 

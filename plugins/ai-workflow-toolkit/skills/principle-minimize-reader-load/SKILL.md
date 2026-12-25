@@ -1,9 +1,7 @@
 ---
 name: principle-minimize-reader-load
-description: "【通用】让维护者少追踪隐式状态、层层转发与过长作用域。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "让维护者少追踪隐式状态、层层转发与过长作用域"
 ---
-
-**通用 · 降低理解成本**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Minimize Reader Load
 

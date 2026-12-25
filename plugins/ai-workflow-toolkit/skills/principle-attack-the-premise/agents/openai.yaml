@@ -1,6 +1,6 @@
 interface:
-  display_name: "质疑前提 · 通用"
-  short_description: "【通用】相同前提下连续修复失败时，单独验证该前提。查看适用场景和验证方法"
+  display_name: "质疑前提"
+  short_description: "相同前提下连续修复失败时，单独验证该前提。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:principle-attack-the-premise 相同前提下连续修复失败时，单独验证该前提。"
 policy:
   allow_implicit_invocation: false

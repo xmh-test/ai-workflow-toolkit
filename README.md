@@ -2,7 +2,7 @@
 
 一个独立的 Codex 本地插件库。以 [Lauren Tan 的 pstack](https://github.com/cursor/plugins/tree/main/pstack) 为上游，保留原技能名和工程原则，在 Codex 中按任务调用。可用于分析、写作、开发、验证、审查和改进技能。与其他业务插件分开安装，无需安装 Cursor 或 pstack。
 
-[按工具和能力筛选](docs/tools.html) · [完整依赖表](plugins/ai-workflow-toolkit/TOOLS.md) · [CSV 清单](docs/tools.csv) · [上游锁文件](upstream.lock.json) · [同步手册](docs/SYNC.md)
+[改动与依赖清单（CSV）](docs/tools.csv) · [按改动筛选](docs/tools.html) · [技能索引](plugins/ai-workflow-toolkit/TOOLS.md) · [上游锁文件](upstream.lock.json) · [同步手册](docs/SYNC.md)
 
 ## 安装
 
@@ -31,16 +31,13 @@ $ai-workflow-toolkit:poteto-mode 使用 eval 流程比较两个版本，先确�
 
 流程放在 `poteto-mode/playbooks/`。`eval` 是其中之一，使用 `poteto-mode` 调用。当前版保留上游调用偏好，`setup-pstack` 允许隐式选择，其他入口由用户明确选择或在模式内按需读取。安装不会给其他专业插件自动附加规则。需要与业务技能配合时，在同一任务里明确指定两者。
 
-## 工具标记
+## Codex 适配与依赖
 
-每个技能的名称显示、说明和正文入口均标出工具条件。流程文件也有相同标记。打开 `docs/tools.html` 可离线筛选，包括原版所用工具、当前替代做法和固定提交的原文链接。
+[CSV 清单](docs/tools.csv) 可按「类型」「改动范围」「依赖级别」筛选。每行都有具体改动、使用条件、上游工具差异、候选命令和指向固定提交的原文链接。[离线对照页](docs/tools.html) 可按改动范围筛选并打开本地文件和上游原文。
 
-| 标记 | 使用条件 | 示例 |
-|---|---|---|
-| 通用 | 无指定的外部软件 | 工程原则、reflect、sharpen |
-| 按需 | 基本分析可进行，部分核验依赖现场 | correct、no-prose、show-me-your-work |
-| 依赖 | 需要特定能力、程序或独立环境才能完成 | tdd、arena、swarm、statechart |
-| 平台 | 仅提供跨平台交接说明或模拟设计 | make-bot-ui 的真实 Grok Bot 接入需要 Cursor Routines |
+当前 60 个技能沿用上游标识，统一提供中文说明和 Codex 调用配置。以锁定快照的 YAML 头之后的正文为准，21 个技能改写了执行方法，11 个保留完整正文并在前面补充提示，28 个正文逐字节相同。另有 22 个内置流程单独列出。
+
+依赖标记只写入 CSV。维护时编辑 [src/catalog.csv](src/catalog.csv)，构建会生成文档清单和随插件安装的同一份 [TOOLS.csv](plugins/ai-workflow-toolkit/TOOLS.csv)。正文会保留任务实际需要的命令、操作和授权说明。未注册的上游组件另见 [附表](src/extras.csv)。
 
 `tools/doctor.py` 用于查看本机可见的候选命令，仅调用 Python 标准库进行 PATH 查询，不登录服务、不运行被检测命令。可见不代表有权限、版本合格或能实际运行。
 
@@ -55,8 +52,8 @@ python3 tools/doctor.py GitHub --json
 ## 来源与维护
 
 - 上游为 `cursor/plugins` 仓库的 `pstack/` 目录。完整版本、提交、目录对象、文件数量与快照 SHA-256 保存在 [upstream.lock.json](upstream.lock.json)，并随插件分发 [UPSTREAM.json](plugins/ai-workflow-toolkit/UPSTREAM.json)。
-- [vendor/pstack.zip](vendor/pstack.zip) 为固定提交下原始文件的只读快照。每个条目保留内容和执行位。源版权和许可见 [MIT LICENSE](LICENSE)。本地改编与原版的关系可在[逐项清单](plugins/ai-workflow-toolkit/TOOLS.md)查阅。此项目为独立适配版。
-- [src/](src/) 维护中文入口、能力标记和适配流程。[plugins/ai-workflow-toolkit/](plugins/ai-workflow-toolkit/) 是可安装的构建结果。不要在缓存或生成目录里手工定制。
+- [vendor/pstack.zip](vendor/pstack.zip) 为固定提交下原始文件的只读快照。每个条目保留内容和执行位。源版权和许可见 [MIT LICENSE](LICENSE)。本地改编与原版的关系可在[逐项清单](docs/tools.csv)查阅。此项目为独立适配版。
+- [src/](src/) 维护中文入口、清单和适配流程。[plugins/ai-workflow-toolkit/](plugins/ai-workflow-toolkit/) 是可安装的构建结果。不要在缓存或生成目录里手工定制。
 - 查看更新用 `python3 tools/upstream.py check`。新版本先生成独立候选目录，复核后再替换。详见[同步手册](docs/SYNC.md)。
 
 ## 本地验证

@@ -1,9 +1,7 @@
 ---
 name: principle-subtract-before-you-add
-description: "【通用】扩展功能前先识别冗余校验、无用引用和重复实现。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "扩展功能前先识别冗余校验、无用引用和重复实现"
 ---
-
-**通用 · 先精简再扩展**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Subtract Before You Add
 

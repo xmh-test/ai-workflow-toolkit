@@ -1,9 +1,7 @@
 ---
 name: principle-test-behavior-not-implementation
-description: "【通用】选用外部可观察结果，让内部重构不破坏正确的测试。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "选用外部可观察结果，让内部重构不破坏正确的测试"
 ---
-
-**通用 · 验证可观察行为**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Test Behavior, Not Implementation
 

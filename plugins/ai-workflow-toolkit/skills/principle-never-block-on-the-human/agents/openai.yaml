@@ -1,6 +1,6 @@
 interface:
-  display_name: "减少无谓等待 · 通用"
-  short_description: "【通用】在既有授权内自主推进可逆工作，识别不可逆操作"
+  display_name: "减少无谓等待"
+  short_description: "在既有授权内自主推进可逆工作，识别不可逆操作。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:principle-never-block-on-the-human 在既有授权内自主推进可逆工作，识别不可逆操作。"
 policy:
   allow_implicit_invocation: false

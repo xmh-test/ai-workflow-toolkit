@@ -1,6 +1,6 @@
 interface:
-  display_name: "构建复用工具 · 通用"
-  short_description: "【通用】把重复手工操作和验证转成可复跑的方法或工具"
+  display_name: "构建复用工具"
+  short_description: "把重复手工操作和验证转成可复跑的方法或工具。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:principle-build-the-lever 把重复手工操作和验证转成可复跑的方法或工具。"
 policy:
   allow_implicit_invocation: false

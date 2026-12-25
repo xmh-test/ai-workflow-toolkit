@@ -1,9 +1,7 @@
 ---
 name: principle-make-operations-idempotent
-description: "【通用】设计重试和生命周期操作，让中断重跑收敛到同一结果。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "设计重试和生命周期操作，让中断重跑收敛到同一结果"
 ---
-
-**通用 · 操作幂等**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Make Operations Idempotent
 

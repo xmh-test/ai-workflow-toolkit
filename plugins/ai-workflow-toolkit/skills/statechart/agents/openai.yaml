@@ -1,6 +1,6 @@
 interface:
-  display_name: "验证并绘制状态图 · 依赖"
-  short_description: "【依赖】把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图"
+  display_name: "验证并绘制状态图"
+  short_description: "把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图"
   default_prompt: "使用 $ai-workflow-toolkit:statechart 把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图。"
 policy:
   allow_implicit_invocation: false

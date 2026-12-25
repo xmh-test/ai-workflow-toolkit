@@ -1,4 +1,5 @@
 import csv
+from collections import Counter
 import io
 import json
 from pathlib import Path
@@ -27,6 +28,9 @@ class ToolkitTests(unittest.TestCase):
         cls.lock, cls.source = upstream.read()
         cls.rows = json.loads((PLUGIN / 'catalog.json').read_bytes())
         cls.index = {r['key']: r for r in cls.rows}
+        cls.catalog = doctor.read_table(doctor.CATALOG)
+        with (ROOT / 'docs/tools.csv').open(encoding='utf-8-sig', newline='') as f:
+            cls.sheet = {r['标识']: r for r in csv.DictReader(f)}
 
     def test_manifest_and_marketplace(self):
         market = json.loads((ROOT / '.agents/plugins/marketplace.json').read_bytes())
@@ -48,32 +52,61 @@ class ToolkitTests(unittest.TestCase):
         self.assertEqual(len(self.rows), len(self.index))
         for r in self.rows:
             with self.subTest(name=r['key']):
-                self.assertTrue(r['needs'] and r['purpose'])
+                entry = self.sheet[r['key']]
+                self.assertTrue(entry['本版条件'] and r['purpose'] and entry['具体改动'])
+                self.assertIn(entry['依赖级别'], build.LEVELS)
+                self.assertTrue({'level', 'needs', 'upstream', 'probes', 'mode', 'change'}.isdisjoint(r))
                 self.assertIn(r['path'], self.source)
                 self.assertTrue(r['url'].endswith(self.lock['commit'] + '/pstack/' + r['path']))
                 text = (PLUGIN / r['path']).read_text(encoding='utf-8')
-                self.assertIn('**' + r['level'] + ' · ', text)
+                self.assertNotRegex(text, r'【(?:通用|按需|依赖|平台)】|\*\*(?:通用|按需|依赖|平台) · ')
                 if r['kind'] == '流程':
+                    self.assertEqual(entry['改动范围'], '流程改写')
                     continue
                 front = text.split('---\n', 2)[1].splitlines()
                 self.assertEqual(front[0], 'name: ' + r['key'])
                 desc = json.loads(front[1].split(': ', 1)[1])
                 self.assertTrue(0 < len(desc) < 1025)
-                self.assertTrue(desc.startswith('【' + r['level'] + '】'))
+                self.assertEqual(desc, r['purpose'])
                 self.assertRegex(r['key'], r'^[a-z0-9]+(-[a-z0-9]+)*$')
                 ui = (SKILLS / r['key'] / 'agents/openai.yaml').read_text(encoding='utf-8')
                 self.assertIn('$' + build.NAME + ':' + r['key'], ui)
                 self.assertIn('allow_implicit_invocation: ' + str(r['implicit']).lower(), ui)
-                if r['mode'] == '原文':
-                    original = self.source[r['path']][0].decode().split('---\n', 2)[2].strip()
-                    self.assertIn(original, text)
+                self.assertNotRegex(ui, r'【(?:通用|按需|依赖|平台)】| · (?:通用|按需|依赖|平台)')
+                self.assertIn('display_name: ' + json.dumps(r['title'], ensure_ascii=False), ui)
+                before = self.source[r['path']][0].split(b'---\n', 2)
+                after = (PLUGIN / r['path']).read_bytes().split(b'---\n', 2)
+                self.assertNotEqual(before[1], after[1])
+                if entry['改动范围'] == '仅改入口':
+                    self.assertEqual(after[2], before[2])
+                elif entry['改动范围'] == '补充提示':
+                    self.assertGreater(len(after[2]), len(before[2]))
+                    self.assertTrue(after[2].endswith(before[2]))
+                else:
+                    self.assertEqual(entry['改动范围'], '正文改写')
+                    self.assertFalse(after[2].endswith(before[2]))
+                    self.assertTrue((ROOT / 'src/adapters' / (r['key'] + '.md')).is_file())
+
+    def test_dependency_changes_only_affect_csv(self):
+        source = build.read_catalog(self.source)
+        old = build.render(self.lock, self.source, source)
+        revised = build.read_catalog(self.source)
+        for row in revised:
+            row.update(level='平台' if row['level'] != '平台' else '通用',
+                       needs='测试条件', upstream='测试工具', probes='test-command')
+        new = build.render(self.lock, self.source, revised)
+        self.assertEqual({k for k in old.keys() | new.keys() if old.get(k) != new.get(k)},
+                         {'docs/tools.csv', build.PREFIX + 'TOOLS.csv'})
+        self.assertEqual((PLUGIN / 'TOOLS.csv').read_bytes(), (ROOT / 'docs/tools.csv').read_bytes())
+        self.assertEqual(Counter(r['改动范围'] for r in self.sheet.values()),
+                         {'正文改写': 21, '补充提示': 11, '仅改入口': 28, '流程改写': 22})
 
     def test_principles_and_routing(self):
         mode = (SKILLS / 'poteto-mode/SKILL.md').read_text(encoding='utf-8')
         principles = [r for r in self.rows if r['key'].startswith('principle-')]
         self.assertEqual(len(principles), 24)
         for r in principles:
-            self.assertEqual(r['mode'], '原文')
+            self.assertIn(self.sheet[r['key']]['改动范围'], ('补充提示', '仅改入口'))
             self.assertIn('../' + r['key'] + '/SKILL.md', mode)
         for r in self.rows:
             if r['kind'] == '流程':
@@ -81,7 +114,7 @@ class ToolkitTests(unittest.TestCase):
         self.assertFalse((SKILLS / 'eval').exists())
         self.assertEqual(self.index['eval']['kind'], '流程')
         self.assertEqual({r['key'] for r in self.rows if r.get('implicit')}, {'setup-pstack'})
-        self.assertEqual(self.index['make-bot-ui']['level'], '平台')
+        self.assertEqual(self.sheet['make-bot-ui']['依赖级别'], '平台')
         self.assertFalse((PLUGIN / 'automations').exists())
 
     def test_links_and_catalogue(self):
@@ -93,6 +126,8 @@ class ToolkitTests(unittest.TestCase):
         self.assertEqual(html.count('<tr data-group='), len(self.rows))
         for r in self.rows:
             self.assertIn(r['url'], html)
+            self.assertIn('../' + build.PREFIX + r['path'], html)
+            self.assertIn('data-mode="' + self.sheet[r['key']]['改动范围'] + '"', html)
         with (ROOT / 'docs/tools.csv').open(encoding='utf-8-sig', newline='') as f:
             self.assertEqual([r['标识'] for r in csv.DictReader(f)], list(self.index))
 
@@ -109,11 +144,11 @@ class ToolkitTests(unittest.TestCase):
 
     def test_doctor_does_not_run_tools(self):
         with patch('shutil.which', return_value=None), patch('subprocess.Popen', side_effect=AssertionError):
-            results = list(doctor.lookup(self.rows, '$ai-workflow-toolkit:statechart', None))
+            results = list(doctor.lookup(self.catalog, '$ai-workflow-toolkit:statechart', None))
             self.assertEqual(len(results), 1)
             self.assertIn('node', results[0]['path'])
             self.assertFalse(any(results[0]['path'].values()))
-            self.assertEqual(list(doctor.lookup(self.rows, 'statechart', '平台')), [])
+            self.assertEqual(list(doctor.lookup(self.catalog, 'statechart', '平台')), [])
 
     def test_reject_zip_traversal_and_symlink(self):
         for name, mode in [('../x', 0o100644), ('/x', 0o100644), ('safe/x', 0o120777)]:

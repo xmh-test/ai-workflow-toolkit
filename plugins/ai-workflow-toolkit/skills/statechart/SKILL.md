@@ -1,9 +1,7 @@
 ---
 name: statechart
-description: "【依赖】把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图。Node 22.18 至 22.x 或 23.6+、Bun 1.1.5+、Deno 2+ 三选一。TLA+ 用 Java 11+ 与 TLC，设置 TLA2TOOLS 指向本地 JAR 或经 mise 联网安装。Lean 路径需 Lean 4.34.1 和 Lake"
+description: "把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图"
 ---
-
-**依赖 · 验证并绘制状态图**　Node 22.18 至 22.x 或 23.6+、Bun 1.1.5+、Deno 2+ 三选一。TLA+ 用 Java 11+ 与 TLC，设置 TLA2TOOLS 指向本地 JAR 或经 mise 联网安装。Lean 路径需 Lean 4.34.1 和 Lake
 
 先核验工具版本。上游脚本在部分路径会联网安装组件，使用前确认允许下载及执行，缺少许可时仅列准备步骤。只在隔离副本运行可信输入。图像转换可选。
 

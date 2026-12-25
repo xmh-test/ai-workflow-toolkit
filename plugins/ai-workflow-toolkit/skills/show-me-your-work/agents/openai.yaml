@@ -1,6 +1,6 @@
 interface:
-  display_name: "记录决策依据 · 按需"
-  short_description: "【按需】为重要选择保留简短的事实、选项、证据及验证结论"
+  display_name: "记录决策依据"
+  short_description: "为重要选择保留简短的事实、选项、证据及验证结论。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:show-me-your-work 为重要选择保留简短的事实、选项、证据及验证结论。"
 policy:
   allow_implicit_invocation: false

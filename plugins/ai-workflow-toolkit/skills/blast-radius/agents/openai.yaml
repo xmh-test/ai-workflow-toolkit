@@ -1,6 +1,6 @@
 interface:
-  display_name: "变更影响分析 · 按需"
-  short_description: "【按需】从一处改动追查外部调用与不变量，验证潜在回归"
+  display_name: "变更影响分析"
+  short_description: "从一处改动追查外部调用与不变量，验证潜在回归。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:blast-radius 从一处改动追查外部调用与不变量，验证潜在回归。"
 policy:
   allow_implicit_invocation: false

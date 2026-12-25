@@ -1,9 +1,7 @@
 ---
 name: principle-separate-before-serializing-shared-state
-description: "【通用】并发工作前先拆分共享写入目标，再决定是否串行。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "并发工作前先拆分共享写入目标，再决定是否串行"
 ---
-
-**通用 · 隔离共享状态**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Separate Before Serializing Shared State
 

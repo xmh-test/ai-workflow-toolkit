@@ -13,7 +13,7 @@ def package(dest):
     names = set(json.loads(LEDGER.read_bytes()))
     names.update([ARCHIVE, LOCK, 'generated.json', '.agents/plugins/marketplace.json',
                   'README.md', '.gitignore', '.gitattributes', 'docs/SYNC.md'])
-    for directory, extensions in [('src', {'.json', '.tsv', '.md'}), ('tools', {'.py'}), ('tests', {'.py'})]:
+    for directory, extensions in [('src', {'.json', '.csv', '.md'}), ('tools', {'.py'}), ('tests', {'.py'})]:
         names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / directory).rglob('*')
                      if p.is_file() and p.suffix in extensions and '__pycache__' not in p.parts)
     require(not dest.exists(), '目标已存在，请改用新文件名')

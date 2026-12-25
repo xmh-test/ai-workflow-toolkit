@@ -1,6 +1,6 @@
 interface:
-  display_name: "先精简再扩展 · 通用"
-  short_description: "【通用】扩展功能前先识别冗余校验、无用引用和重复实现"
+  display_name: "先精简再扩展"
+  short_description: "扩展功能前先识别冗余校验、无用引用和重复实现。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:principle-subtract-before-you-add 扩展功能前先识别冗余校验、无用引用和重复实现。"
 policy:
   allow_implicit_invocation: false

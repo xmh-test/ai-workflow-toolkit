@@ -1,9 +1,7 @@
 ---
 name: sharpen
-description: "【通用】结合原始材料、专业方法与独立验收依据改写提示词。只交付改写后的请求，不自动执行其内容"
+description: "结合原始材料、专业方法与独立验收依据改写提示词"
 ---
-
-**通用 · 优化任务描述**　只交付改写后的请求，不自动执行其内容
 
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 

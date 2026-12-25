@@ -1,6 +1,6 @@
 interface:
-  display_name: "真实结果验证 · 通用"
-  short_description: "【通用】交付前核验真实产物、执行路径、数据值或实际差异"
+  display_name: "真实结果验证"
+  short_description: "交付前核验真实产物、执行路径、数据值或实际差异。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:principle-prove-it-works 交付前核验真实产物、执行路径、数据值或实际差异。"
 policy:
   allow_implicit_invocation: false

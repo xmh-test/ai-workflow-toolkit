@@ -1,9 +1,7 @@
 ---
 name: principle-attack-the-premise
-description: "【通用】相同前提下连续修复失败时，单独验证该前提。原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围"
+description: "相同前提下连续修复失败时，单独验证该前提"
 ---
-
-**通用 · 质疑前提**　原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围
 
 # Attack the Premise
 

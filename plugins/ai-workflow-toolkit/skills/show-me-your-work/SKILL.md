@@ -1,9 +1,7 @@
 ---
 name: show-me-your-work
-description: "【按需】为重要选择保留简短的事实、选项、证据及验证结论。随包 log.sh 需 Bash、date、tr 等常用命令。无 Bash 可使用 TSV 模板"
+description: "为重要选择保留简短的事实、选项、证据及验证结论"
 ---
-
-**按需 · 记录决策依据**　随包 log.sh 需 Bash、date、tr 等常用命令。无 Bash 可使用 TSV 模板
 
 # 保留可复核的决策记录
 

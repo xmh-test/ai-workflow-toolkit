@@ -1,6 +1,6 @@
 interface:
-  display_name: "复述目标 · 通用"
-  short_description: "【通用】用自己的话确认用户的目标、问题及预期结果。查看适用场景和验证方法"
+  display_name: "复述目标"
+  short_description: "用自己的话确认用户的目标、问题及预期结果。查看适用场景和验证方法"
   default_prompt: "使用 $ai-workflow-toolkit:in-your-own-words 用自己的话确认用户的目标、问题及预期结果。"
 policy:
   allow_implicit_invocation: false

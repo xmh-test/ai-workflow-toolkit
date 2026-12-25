@@ -1,6 +1,6 @@
 interface:
-  display_name: "解释实现 · 按需"
-  short_description: "【按需】解释代码现在如何工作，定位职责、调用路径与扩展位置"
+  display_name: "解释实现"
+  short_description: "解释代码现在如何工作，定位职责、调用路径与扩展位置"
   default_prompt: "使用 $ai-workflow-toolkit:how 解释代码现在如何工作，定位职责、调用路径与扩展位置。"
 policy:
   allow_implicit_invocation: false

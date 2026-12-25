@@ -1,0 +1,9 @@
+﻿项目,依赖与状态
+Benny · setup-benny,需 Cursor Automations、Cursor 项目配置、Slack 连接和目标仓库。只在上游存档中
+Benny · triage-issue-reports,需 Cursor 自动化、Slack 消息和缺陷分派权限。只在上游存档中
+Benny · reproduce-and-fix-issues,需 Cursor 自动化、可复现目标应用、界面控制、仓库和消息权限。只在上游存档中
+poteto-agent、comment-sicko,Cursor 自定义代理配置，保留在原始快照。当前宿主可获准使用独立代理时按职责分工
+cursor-team-kit,独立插件。上游引用 deslop、control-ui 和 control-cli。使用宿主已有的等效工具并核实真实结果
+watch-pr,原工具使用 Bun、commander、gh 及相应授权。本版按服务直接核对，不自动安装 Bun 包
+worktree-audit.sh,原工具依赖 Git、Bash、jq 和部分 Cursor 本地目录。本版按指定项目只读列出状态
+模型与会话,原版的厂商模型、代理名称、快捷键、历史目录和 Loop 不随插件安装。可用模型、并发、联网、权限均由宿主决定

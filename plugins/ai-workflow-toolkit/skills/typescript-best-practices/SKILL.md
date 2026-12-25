@@ -1,9 +1,7 @@
 ---
 name: typescript-best-practices
-description: "【按需】审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式。阅读规则无需安装，验证需项目 TypeScript 编译器与配置"
+description: "审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式"
 ---
-
-**按需 · TypeScript 设计规范**　阅读规则无需安装，验证需项目 TypeScript 编译器与配置
 
 先阅读[类型约束](../principle-type-system-discipline/SKILL.md)。
 
