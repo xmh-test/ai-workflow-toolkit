@@ -1,0 +1,6 @@
+interface:
+  display_name: "操作幂等 · 通用"
+  short_description: "【通用】设计重试和生命周期操作，让中断重跑收敛到同一结果"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-make-operations-idempotent 设计重试和生命周期操作，让中断重跑收敛到同一结果。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "建立形式化验证 · 依赖"
+  short_description: "【依赖】选择具体性质，建立有范围约束且可重跑的形式化验证"
+  default_prompt: "使用 $ai-workflow-toolkit:create-formal-verification-skill 选择具体性质，建立有范围约束且可重跑的形式化验证。"
+policy:
+  allow_implicit_invocation: false

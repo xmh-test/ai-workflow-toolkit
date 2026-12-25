@@ -1,0 +1,6 @@
+interface:
+  display_name: "恢复工作上下文 · 按需"
+  short_description: "【按需】从限定的历史记录和当前状态恢复某一主题的进展"
+  default_prompt: "使用 $ai-workflow-toolkit:recall 从限定的历史记录和当前状态恢复某一主题的进展。"
+policy:
+  allow_implicit_invocation: false

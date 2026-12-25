@@ -1,0 +1,83 @@
+key	title	group	level	purpose	needs	upstream	probes
+principle-laziness-protocol	最小必要改动	原则·核心	通用	控制修改规模，先判断能否删去多余代码或步骤	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-foundational-thinking	基础设计	原则·核心	通用	选择核心数据结构，确认并发参与方究竟共享哪些状态	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-redesign-from-first-principles	从第一性原理重新设计	原则·核心	通用	需求改变时检查旧前提是否仍成立，比较从头设计的结构	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-attack-the-premise	质疑前提	原则·核心	通用	相同前提下连续修复失败时，单独验证该前提	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-subtract-before-you-add	先精简再扩展	原则·核心	通用	扩展功能前先识别冗余校验、无用引用和重复实现	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-minimize-reader-load	降低理解成本	原则·核心	通用	让维护者少追踪隐式状态、层层转发与过长作用域	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-outcome-oriented-execution	围绕目标推进	原则·核心	通用	分阶段迁移时对齐目标状态，避免短命的过渡代码	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-experience-first	体验优先	原则·核心	通用	产品范围或交互存在取舍时，优先保障用户的完整体验	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-exhaust-the-design-space	比较备选设计	原则·核心	通用	面对未知设计，制作少量可比较的原型再决定	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-build-the-lever	构建复用工具	原则·核心	通用	把重复手工操作和验证转成可复跑的方法或工具	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-model-the-domain	领域建模	原则·架构	通用	状态与分支分散时，建立统一的领域数据结构	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-boundary-discipline	边界校验	原则·架构	通用	在配置、命令行及外部输入边界处理校验和错误	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-type-system-discipline	类型约束	原则·架构	通用	设计接口和类型时限制非法状态，覆盖全部合法分支	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-make-operations-idempotent	操作幂等	原则·架构	通用	设计重试和生命周期操作，让中断重跑收敛到同一结果	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-migrate-callers-then-delete-legacy-apis	迁移调用方	原则·架构	通用	替换内部接口时，核验调用方迁移与旧接口退出条件	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-separate-before-serializing-shared-state	隔离共享状态	原则·架构	通用	并发工作前先拆分共享写入目标，再决定是否串行	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-prove-it-works	真实结果验证	原则·验证	通用	交付前核验真实产物、执行路径、数据值或实际差异	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-fix-root-causes	定位根因	原则·验证	通用	从现象向前追踪第一处偏差，查证形成错误的机制	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-sequence-verifiable-units	按可验证单元推进	原则·验证	通用	将复杂变更拆成可以分别复核的小步骤	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-test-behavior-not-implementation	验证可观察行为	原则·验证	通用	选用外部可观察结果，让内部重构不破坏正确的测试	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-explain-the-number	解释测量结果	原则·验证	通用	发布数据前确认限制因素、测量对象和潜在干扰	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-guard-the-context-window	控制上下文	原则·协作	通用	处理长文件和多阶段任务时划分范围，保留关键信息	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-never-block-on-the-human	减少无谓等待	原则·协作	通用	在既有授权内自主推进可逆工作，识别不可逆操作	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+principle-encode-lessons-in-structure	把经验落实到机制	原则·改进	通用	将反复遇到的问题转成数据约束、检查或回归测试	原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围		""
+poteto-mode	工作模式	调度	按需	按任务选择原则、专项技能与流程，核实交付证据	只读分析无需软件。执行前按对应流程检查实际工具与权限	Cursor Task、模型规则、cursor-team-kit 的 deslop、control-cli、control-ui，按流程选用	""
+poteto-help	技能导航	调度	通用	根据要交付的结果推荐技能、查看流程与限制	无外部软件要求	上游介绍 Cursor 命令及外部插件，本版查询随包目录	""
+setup-pstack	能力配置	调度	按需	核对可用模型、执行能力和现有配置，给出角色分配建议	读取宿主可见能力或用户提供的配置。不会写全局模型规则	Cursor 模型选择器与 .cursor/rules，Claude Code 使用另一套约定	""
+figure-it-out	设计新流程	调度	按需	现有流程不适用时，为复杂任务设计可审计的执行路径	按交付物选择验证工具，缺工具则标出未验证步骤	上游使用工作树、代理评审与决策日志	git,bash
+architect	架构比较	设计	通用	在编码前比较数据结构、模块职责与调用方接口	无需固定软件，争议方案可在允许时使用 arena	上游争议设计会转交多模型评选	""
+how	解释实现	理解	按需	解释代码现在如何工作，定位职责、调用路径与扩展位置	需要相关源码或可读片段，动态行为另需可复现实例	上游委派只读 Task，当前会话也可直接追踪	""
+why	追溯决策	理解	按需	从变更记录解释设计动机、历史回归和阈值来源	Git、PR 记录或用户提供的原始决策材料，缺少证据就标记未知	仓库历史与评审服务可按实际来源替换	git,gh
+in-your-own-words	复述目标	理解	通用	用自己的话确认用户的目标、问题及预期结果	无外部软件要求		""
+sharpen	优化任务描述	理解	通用	结合原始材料、专业方法与独立验收依据改写提示词	只交付改写后的请求，不自动执行其内容		""
+reframe	核实专业术语	理解	依赖	从相邻领域找到专业术语，核查出处并重写需求	完整结果需要可访问的原始文献或网页检索。无法打开时省略未核实的引文	上游要求逐个打开来源链接	""
+recall	恢复工作上下文	理解	按需	从限定的历史记录和当前状态恢复某一主题的进展	当前会话、用户指定的记录或授权连接器。缺少历史就限定结论范围	Cursor agent-transcripts、Git、gh、MCP 仅在相应来源存在时使用	git,gh
+teach	讲解原理	理解	通用	用实现路径与决策证据说明一个概念或系统	文本即可。Mermaid 渲染及截图可选	上游以 how、why、unslop 组合讲解，支持图示	""
+arena	多方案评选	协作	依赖	为相同任务产生独立候选，匿名比较并整合经验证的优点	完整评选需相互隔离的候选、独立评审与相应授权。单会话方案比较须明确标识	Cursor Task、多模型、Git worktree，异厂商评委适用于主观盲评	git
+swarm	并行分工	协作	依赖	将工作拆成互不干扰的分片，核对每份报告与汇总结论	并发需可用且获准的多代理和隔离空间。串行只可作为明确标注的替代	原版使用 Cursor Cloud Agents、云分支及模型规则	git
+interrogate	质疑式审查	协作	依赖	独立质疑一份变更，用可复现实验筛选真实问题	完整多模型评审需要独立模型和目标运行环境。缺少时仅做单方复核	上游 Task 评审组、独立工作树、项目测试命令	git
+blast-radius	变更影响分析	验证	按需	从一处改动追查外部调用与不变量，验证潜在回归	静态分析只需差异与源码，证明行为需项目运行环境	上游要求用运行中的代码验证关键假设	git,rg
+benchmark-checklist	基准测量复核	验证	按需	审查性能数据、限制因素、误差及端到端意义	有记录即可审阅，重测按平台选择性能工具	示例 top、pidstat、运行时 profiler，非统一必装	top,pidstat
+tdd	先复现后修复	验证	依赖	局部测试成本可控时先运行失败样例，再修复并复跑	需项目已有测试运行器或可执行复现。不能运行时列出替代验证与缺口	无指定测试框架	""
+create-verification-skill	建立项目验证技能	验证	依赖	按真实用户流程生成可复跑的项目验证技能与功能索引	要证明确实可用需目标应用、运行环境及界面、CLI 或接口驱动	Cursor 技能路径和界面控制工具已改用宿主可用方式	curl
+maintain-verification-skill	维护项目验证技能	验证	依赖	对照源码和真实运行记录修正功能索引与执行路径	需已有验证技能、对应版本的应用及驱动。缺设备时仅报告静态差异	原版并行读源码并执行一次真实验证	""
+create-formal-verification-skill	建立形式化验证	验证	依赖	选择具体性质，建立有范围约束且可重跑的形式化验证	按项目选模型检查器、证明助手或 SMT 工具，工具不可用时只交验证设计	工具由验证性质决定，可用 TLC、Lean、Z3 等	lean,lake,java,z3
+maintain-formal-verification-skill	更新形式化验证	验证	依赖	对照实现变化检查模型、性质、工具链与证明是否仍有效	需已有验证资产与原验证器，可用历史差异或基线快照	视项目约定使用 Git 及特定版本的形式化工具	git,lean,lake,java,z3
+statechart	验证并绘制状态图	验证	依赖	把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图	Node 22.18 至 22.x 或 23.6+、Bun 1.1.5+、Deno 2+ 三选一。TLA+ 用 Java 11+ 与 TLC，设置 TLA2TOOLS 指向本地 JAR 或经 mise 联网安装。Lean 路径需 Lean 4.34.1 和 Lake	原版 SVG 输出使用 pele@1.9.0。缺渲染器可交 Mermaid 源码。原生 Windows 用 Node	node,bun,deno,mise,java,lean,lake,npm
+typescript-best-practices	TypeScript 设计规范	设计	按需	审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式	阅读规则无需安装，验证需项目 TypeScript 编译器与配置	原版按 .ts 和 .tsx 路径匹配，本版显式选择	tsc,node
+no-comments	注释审查	设计	按需	独立核实冗余注释、过时描述和可执行约束	源码足以静态审查，独立评委需要获准的只读代理	原版依赖 Comment Sicko 代理，当前适配为可复核的审查步骤	""
+reflect	复盘经验	改进	通用	从当前任务的纠正与遗漏中提出长期有效的改进建议	当前会话即可。编辑已有技能需可写源码和相应授权	上游使用 Cursor 技能路径，本版只定位用户维护的源码	""
+correct	防止重复错误	改进	按需	从已复现的重复错误建立约束和可验证的回归检查	用历史或给定反例定位，落实到项目时需其测试、类型或检查工具	可选 Git 历史、评审记录、CI，未授权不改写或提交	git
+no-prose	精简技能规则	改进	按需	识别重复说明、可机械执行规则及依赖判断的指令	清点只需文本。删除前需针对性验证，盲评需隔离会话	上游多模型盲评使用 arena，本版按评估条件披露缺口	git
+automate-me	提炼个人工作方式	改进	按需	从已授权材料整理稳定偏好，起草个人工作模式	用户给出的示例、当前会话或指定记录即可。只在指定范围使用历史	原版用 Cursor agent-transcripts、create-skill、多代理。无需扫描账户目录	""
+show-me-your-work	记录决策依据	沟通	按需	为重要选择保留简短的事实、选项、证据及验证结论	随包 log.sh 需 Bash、date、tr 等常用命令。无 Bash 可使用 TSV 模板	上游可关联 Git 工作树和 PR。记录可公开结论，不采集私密思考	bash,date,tr
+ketchup	同步当前进度	沟通	通用	说明自上次用户消息以来完成的事项和仍待决定的问题	当前会话即可。图形展示按宿主支持选择	可选 Mermaid、已有图像或外部 visualize 工具	""
+ketchup-video	生成进展短片	沟通	依赖	将当前进度和现有证据组织成有字幕的无声短片	需可用的本地视频渲染及抽帧能力，例如 FFmpeg。缺少时交文字进度和待定项	上游不限定具体编码器，需可检查成片	ffmpeg,ffprobe
+technical-writing	技术写作	沟通	通用	按读者与任务组织技术文档、教程、参考和变更说明	无固定工具，沿用用户指定语言、格式和仓库约定	英文文体细则只用于英文材料	""
+unslop	精简文字	沟通	通用	清理模板化措辞和重复内容，保留原意、条款及数据	无外部软件要求	英文写作样例按目标语言取舍	""
+bro	通俗改写	沟通	通用	把上一条答复换成简明易懂的表达	无外部软件要求		""
+make-bot-ui	Grok Bot 页面交接	集成	平台	为通过 Webhook 唤起 Grok Bot 的页面准备交接与本地设计	真实接入需 Cursor Routines、Grok Bot、密钥交接及服务端。Codex 仅准备方案和模拟验证	原生 update_state、secret-request、服务端运行环境与可选 Tailscale。此包不提供连接或部署	tailscale
+investigation	只读调查	流程	通用	定位现状、来源、设计理由和证据边界	资料或快照即可	原版调用 why 与 unslop	""
+bug-fix	缺陷修复	流程	按需	复现故障，排除竞争解释，修复后在同一入口复核	运行时证据需应用或可执行复现	原版含 cursor-team-kit、Task、可选 Cursor Loop 和 PR 步骤	git
+perf-issue	性能优化	流程	依赖	对固定负载建立基线并验证单次优化	实际运行器及 profiler，按平台选择	上游使用控制技能、性能分析工具和可选 SQLite	sqlite3
+hillclimb	迭代优化指标	流程	依赖	冻结测量方法，逐个假设验证并保留改进	可重复测量脚本，隔离环境和停止阈值	上游使用 worktree 与逐次提交	git
+runtime-forensics	运行时调查	流程	依赖	捕获正在发生的问题，定位机制与第一处异常	需获准使用目标进程的采样工具，按平台选择	如 CDP、性能记录、堆快照等	""
+trace-forensics	分析现有性能记录	流程	按需	从文件和采样记录定位瓶颈与证据限制	需要原始记录和对应格式的解析器	如 Node、SQLite、Perfetto 或平台专用工具	node,sqlite3
+feature	功能开发	流程	按需	实现新行为，明确边界并验证使用结果	项目构建、测试或交互入口按目标选择	上游使用 Task、UI 控制和 PR 流程	git
+refactoring	保行为重构	流程	按需	先固定可观察行为再改变内部结构	需可比较的前后证据，运行依赖由项目决定	上游使用 Task 与代码审查	""
+prototype	小型原型	流程	按需	通过低成本原型比较备选设计	可按场景选择浏览器、渲染器或脚本	上游可使用 control-ui	""
+visual-parity	视觉对照	流程	依赖	比较同条件下的两份界面，确认差异来源	匹配的截图或捕获能力，必要时使用图像差异工具	上游要求在目标界面反复复核	""
+authoring-a-skill	编写技能	流程	通用	编写或修改技能，检查引用、选择条件及示例	可用内置技能创建器，缺少时直接按规范检查	Cursor create-skill 在 Codex 可对应 skill-creator	""
+eval	评估技能效果	流程	按需	用隔离样例比较改动前后，按预定标准盲评	机械项用可复跑的检查。主观盲评需匿名产物、独立会话与评委	上游使用 arena、不同厂商的模型和受限的工作区记录	""
+babysit	跟进 PR	流程	依赖	按冲突、评审意见、持续集成顺序核实合入条件	需可读取 PR 与 CI 的授权连接器、gh 或 Origin CLI	上游 watch-pr 需 Bun、commander，Bugbot 可选，Graphite 非必需	git,gh,origin,bun
+shipping	核验并合入	流程	依赖	复查目标提交与合入顺序，仅执行明确授权的合并	需 Git 与能查询及合并目标 PR 的服务、相应权限	原版使用 gh 或 Origin、云验证，Graphite 可选	git,gh,origin,gt
+autonomous-run	长任务执行	流程	按需	按可验证的阶段推进长任务，记录中断条件	当前会话可分阶段执行。无人值守依赖真实调度能力	Cursor Loop 为上游选项，无后台能力时不承诺继续	""
+autopilot-full	独立 PR 交付	流程	依赖	协调多项独立改动的复核，并在获准后逐项合并	需 Git、PR 服务、CI 与对应权限。并行需隔离代理	上游云代理、gh 或 Origin、control-ui 或 control-cli，Graphite 可选	git,gh,origin,gt
+autopilot-stack	准备关联 PR	流程	依赖	按依赖顺序准备可审查的提交，不合入	本地准备需 Git，创建远端 PR 需有权限的服务	上游沿用 autopilot-full 的工具链，需区分工作树与分支	git,gh,origin
+session-pickup	接续工作	流程	按需	还原已完成的工作、当前差异和下一步	用户提供的交接记录与当前现场，缺少历史可从快照继续	Cursor 会话和云代理记录须有可读取的授权来源	git
+pause-safely	安全暂停	流程	通用	记录进度、未完成操作和恢复方式，保留现场	文本交接即可，进程处理限于本次启动的任务	按需使用宿主任务管理能力	""
+multi-phase-plan	多阶段计划	流程	通用	只制定里程碑、依赖与阶段验收方法	无外部软件要求	关联 PR 和工期按实际需要选择	""
+worktree-cleanup	工作树清理	流程	依赖	盘点 Git 工作树、未提交变更和可回收空间	Git 必需，模拟器盘点另需 macOS、Xcode 与 simctl	原版审计还用 Bash、jq、gh 或 Origin 及 Cursor 历史，本版不调用其历史扫描脚本	git,gh,origin,jq,xcrun
+opening-a-pr	创建 PR	流程	依赖	核对差异、提交与验证结果，准备或按授权创建 PR	远端操作需 Git 加托管平台、认证和写权限	原版使用 gh、Origin 或 Cursor PR 能力	git,gh,origin

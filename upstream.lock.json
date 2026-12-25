@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/cursor/plugins",
+  "subdirectory": "pstack",
+  "tracking_branch": "main",
+  "version": "0.15.51",
+  "commit": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
+  "tree": "defc4895e1ba72b7192d051a9560ee9d0c6ad363",
+  "commit_time": "2026-12-24T13:41:33+05:30",
+  "license": "MIT",
+  "archive": "vendor/pstack.zip",
+  "sha256": "6d8a1a5b7d5ac83b88f5e68f6fc0a49637e8caca69f5ca18413e76133d6404d1",
+  "files": 643,
+  "skills": 60,
+  "playbooks": 22
+}

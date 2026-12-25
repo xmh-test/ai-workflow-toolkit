@@ -1,0 +1,6 @@
+interface:
+  display_name: "基础设计 · 通用"
+  short_description: "【通用】选择核心数据结构，确认并发参与方究竟共享哪些状态"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-foundational-thinking 选择核心数据结构，确认并发参与方究竟共享哪些状态。"
+policy:
+  allow_implicit_invocation: false

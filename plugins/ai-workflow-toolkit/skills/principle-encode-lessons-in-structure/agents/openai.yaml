@@ -1,0 +1,6 @@
+interface:
+  display_name: "把经验落实到机制 · 通用"
+  short_description: "【通用】将反复遇到的问题转成数据约束、检查或回归测试"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-encode-lessons-in-structure 将反复遇到的问题转成数据约束、检查或回归测试。"
+policy:
+  allow_implicit_invocation: false

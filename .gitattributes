@@ -1,0 +1,3 @@
+* text=auto eol=lf
+vendor/*.zip binary
+docs/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,6 @@
+interface:
+  display_name: "核实专业术语 · 依赖"
+  short_description: "【依赖】从相邻领域找到专业术语，核查出处并重写需求"
+  default_prompt: "使用 $ai-workflow-toolkit:reframe 从相邻领域找到专业术语，核查出处并重写需求。"
+policy:
+  allow_implicit_invocation: false

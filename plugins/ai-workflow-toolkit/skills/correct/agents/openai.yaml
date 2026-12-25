@@ -1,0 +1,6 @@
+interface:
+  display_name: "防止重复错误 · 按需"
+  short_description: "【按需】从已复现的重复错误建立约束和可验证的回归检查"
+  default_prompt: "使用 $ai-workflow-toolkit:correct 从已复现的重复错误建立约束和可验证的回归检查。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,20 @@
+{
+  "name": "ai-workflow-local",
+  "interface": {
+    "displayName": "AI 工作流 · 本地插件库"
+  },
+  "plugins": [
+    {
+      "name": "ai-workflow-toolkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ai-workflow-toolkit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,842 @@
+{
+  "LICENSE": [
+    "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    420
+  ],
+  "docs/tools.csv": [
+    "e624f494c68a1b7d9ee0ac162890b08dd6ae10a275050fd65d05496d1a16d102",
+    420
+  ],
+  "docs/tools.html": [
+    "2718d7cad3806d81539e75077f2ea7f5f90179ffb03ba67b89503fedda9d3021",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/.codex-plugin/plugin.json": [
+    "efb34242645f706750c6ec4515a453d4d34d260f27c345ca81bbed93b89c0fdf",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/LICENSE": [
+    "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/TOOLS.md": [
+    "5eab83cee4a9302d899c483e4e3bb05592b05f08f3767d1406bb18341a063159",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/UPSTREAM.json": [
+    "308b49307df0ee2df76416eda36b3189e8713e58b0026d2a649d38a69c0eaced",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/catalog.json": [
+    "c9fcebe52874473b647a5dc9d6bd579d4e1e772f9d6e1c32825e756e2aefb63d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/architect/SKILL.md": [
+    "8284570a150551efa6ea0a8d6b16fd99d94de6723941b949cd3dffb120974760",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/architect/agents/openai.yaml": [
+    "87700f77c600897268f6bad74e0e647063fbfa34f74bfc2bdde4d21a0beb8155",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/arena/SKILL.md": [
+    "943144f618cc6a75b122f2f67b364b406d29319d71a88d20e2e651ff435d012e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/arena/agents/openai.yaml": [
+    "0ce7ee9299aee9a9490c3dd91f1bff0bdce7be55f6b4bbe3c1902b33c6384d7e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/automate-me/SKILL.md": [
+    "3de8461127e360a9aa36b44db2c06e04c00ce6f1d03abcf122207ea5ca9a6d96",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/automate-me/agents/openai.yaml": [
+    "6a7f72becbe91ccdcdb486ee2d8b433404dd3bc218ead68d67466ca28ff369be",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/benchmark-checklist/SKILL.md": [
+    "adb9bcddf5c7a27be9f3460127592d9f35d45c2bfb8e183a687154ec5f12d895",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/benchmark-checklist/agents/openai.yaml": [
+    "399db4b0e9581d1059b658603307b9264b74466c9f2f46f23a3561baca1b8519",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/blast-radius/SKILL.md": [
+    "cb7e880c8eefe5466a538b3a9cbfc71ae2826b995152e3d6a6e9735e0fca96a0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/blast-radius/agents/openai.yaml": [
+    "9b03901160fcece451fd28e4cb707f67b7f24510688679b3b1796f6ea9a4086e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/bro/SKILL.md": [
+    "002409c43c1daa424b67c365131a96dc6f70ba14b53516a0a4adc907b5350159",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/bro/agents/openai.yaml": [
+    "bcc891f269e27ec182b9bde6a2c1e7bb1e3e612e9e6dbeed9455b73ebc522a6b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/correct/SKILL.md": [
+    "81250500c86e891f4b2563cc7d281459c945c94633dbd7ff405d850c4e8cd3a1",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/correct/agents/openai.yaml": [
+    "6b0b6955c834d200c8e4403faf4b504cb3a1a4825768f2750812306614e0d4f1",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-formal-verification-skill/SKILL.md": [
+    "3219f451248d2c36ba004bb0aecba9a9fb83491ebda25f39666117f42100e584",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-formal-verification-skill/agents/openai.yaml": [
+    "30f5d89b1121f856d1701eb8a2418cc2511de3d0465b802ce9ded114335726bf",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-verification-skill/SKILL.md": [
+    "e0cd4c206230be30a80173a2cf2f0f85588afeaf00fe37de5ada9da1a3f60bb3",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-verification-skill/agents/openai.yaml": [
+    "7a7ae211df7b5c750cdd7c9b9bc79a32566f2ca217cb3b9bb96bd1a46b6b8724",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-verification-skill/references/feature-map-example/README.md": [
+    "cb7bd782cf89968a4ba3d58a5151db837430db92d19a6f52a906973b77b516ba",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-verification-skill/references/feature-map-example/create-note.md": [
+    "644a44c74f35d38c2feb7cd05a0121fdebbb623e8dc376c185b565a581d1ccf7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/create-verification-skill/references/feature-map-example/search.md": [
+    "6e87b9e7f2791a7776ba1bb83f371cd285c306c67f19d245cc4dd6ca3015c823",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/figure-it-out/SKILL.md": [
+    "3583d741486bbb8f3c2e8d50ff4974edba9d7a3880579534a9a5bc2545d906a3",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/figure-it-out/agents/openai.yaml": [
+    "6098b44e3d64ea990994a1901e194631e81852517481711de1d82b49a85ece0d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/how/SKILL.md": [
+    "89f49f30a2510107fbf2ff0b074170c5db585108f03f3978b06c329d22e96de0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/how/agents/openai.yaml": [
+    "4c34964e6f55096d3996ce2f9e2f69966e899ebbe6515d581f728dce6a914a96",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/in-your-own-words/SKILL.md": [
+    "7ecefe777005eeb09f4a1ed08b865da88cfcd93c267652f1b3292e689ceee676",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/in-your-own-words/agents/openai.yaml": [
+    "b62502b171e07a6e96db6fb0f3a433fb638c1e3021781902e62b6d7547b3ed2e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/interrogate/SKILL.md": [
+    "4e2be83ccf68f24d41e43599a6c4ba641a437b114d293775aba73a9107a7b931",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/interrogate/agents/openai.yaml": [
+    "ed03c5ed0575ffee70a9425de88a12a038db76540a92af10d49dafc682be745d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/ketchup-video/SKILL.md": [
+    "5170eff4f4b9cc1fcd2185e28b087562a7312d988fa16c2a3346053a66bf3e15",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/ketchup-video/agents/openai.yaml": [
+    "2037b3c817508f440ee83a581563a4c5436549efbf4c638cc54496fbacd9687f",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/ketchup/SKILL.md": [
+    "d6e2452d17a26926909fe713a7584d84f12ce65f13e629157fc2fa1cd36fbc63",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/ketchup/agents/openai.yaml": [
+    "a44fe8c44d631781ed3c4985eb4ad22874e71ce29fee4bb12b37807fca64ea41",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/maintain-formal-verification-skill/SKILL.md": [
+    "f39ac85b11e79f0c0855167ef99550c0322d7f714089f524a7869c6bf592c1d7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/maintain-formal-verification-skill/agents/openai.yaml": [
+    "4b4c0c301166e7c971d74f7920a94213611910ce43dfb6fe2275e4896d8e9fec",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/maintain-verification-skill/SKILL.md": [
+    "c499d9617b02dd2b73753a00b4e137d385bce792c43f96471eb8cb3f9b66be04",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/maintain-verification-skill/agents/openai.yaml": [
+    "b27cdd4814c942698993c4a3dfb09d6daa9d0868b1ed28ead780ae75358829d6",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/make-bot-ui/SKILL.md": [
+    "dcea3ccb044a57943364c406bd1a93fefc4442b5f050694dc044636e794895d5",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/make-bot-ui/agents/openai.yaml": [
+    "433212b013045483b80450f548591faad52eac043c52ec512976a4d3c2469472",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/no-comments/SKILL.md": [
+    "fc03e0f6ebae52b0cba711c4d46618d766f59b16cf1514d73b7683035eaa0cc2",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/no-comments/agents/openai.yaml": [
+    "5f39c97d618485da4b201dd0b2bcf02a2568ace013982fc21d400df236d61dfe",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/no-prose/SKILL.md": [
+    "7f3ec7ede7e426c7bc68c1fe6d78910d5c505facad945e191601650db6a1b7f7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/no-prose/agents/openai.yaml": [
+    "b0a625ced32a3287872a905bd5f4bb0a905815d37b71bd563475d0311c027643",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-help/SKILL.md": [
+    "7e74ca55de059382b78481e1045a31f65826e30dbe20e198c2bdc87d5dbe4c5c",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-help/agents/openai.yaml": [
+    "a15a37310567c56a163167f2a32fe9bcc8dfb01d84dbea3f25ce079d9fc8cb8b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/SKILL.md": [
+    "c51f5114a06d34b8a496c4f0da953b1eda0f1d8a761cd2db32fff2b52ae9f4ad",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/agents/openai.yaml": [
+    "2df398f94ff1d875ab4ee1e0b157a098d0760289a17480bfe0aa15fadcae9010",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/authoring-a-skill.md": [
+    "fc3b5b25751c6f510aa35bbe90776d8cc04eeae73312ac5be4f9a0ba4ffe04c4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/autonomous-run.md": [
+    "0d2f7a603b8f6fa42468c0aa3d3f720695fa6f07fc3a23845c02496d20137bba",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/autopilot-full.md": [
+    "ca1922c72ab9286ef71adf6e2bfc5ad6b5baca7fdb1478f7b85ae47aeb17d4d7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/autopilot-stack.md": [
+    "2f04660e86235ed2e8bc1e4bdead9073b1dba4626dca9ae49460c1884c2c48c6",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/babysit.md": [
+    "55d9da5d62490d101fcd062b47c7dca76dfd42fed0d6b0c442136d9ac9524cd5",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/bug-fix.md": [
+    "2def2ed07677a247fad821e6f398423e3c4b3622688790a12f18c82f4008de9e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/eval.md": [
+    "6c6791ce7a7ce11b1d9fd91684738a5b8fe9520643b4f5d447419c107f4b1a14",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/feature.md": [
+    "00b9dc01f6191a88b9582ab80767fad7a059a948ab3e0d114917cf2cb6828097",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/hillclimb.md": [
+    "5dce68b5c05ef3a7a1e1747d5b5eaaf5cbab6fecce3f55f5c284b0fad378f982",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/investigation.md": [
+    "7115ebdec43f97f90c44cd5331095f95d8163b4b0be9ad47abe32f6375ad3308",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/multi-phase-plan.md": [
+    "db134ffd7d9f2f6317e6178c7faee22503e62a904ee1fcc7039159e5dff53e35",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/opening-a-pr.md": [
+    "e94e91ef2009785a1f22776fe2d99640cdf49b65106d7ff2fd5901cf6241b049",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/pause-safely.md": [
+    "70caef1204c034982de4baaa6b0c718219e02c5d0aab2eb37ccfc631c71f29dc",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/perf-issue.md": [
+    "a12cc563807f02d1ea345706d99becf0d3a6a1e521970c637dc16874b1941c48",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/prototype.md": [
+    "283b00eb12743ddb0d9e5d35ac26b2c35b61104d052f611b53e768891f4b7141",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/refactoring.md": [
+    "17281af8537fab244f294479c7564de0218ba35f6e1830343a739129754f4866",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/runtime-forensics.md": [
+    "a66038273f1b46ae61dd2e73a0a898cddec22357b0f7c727bcff7aa7dcefa12b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/session-pickup.md": [
+    "7ce260d95543d56764646b0493056ba3a7f94215e0fa78dc4354e743b28a201c",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/shipping.md": [
+    "cbd73624370e1368824c25fc1d905a4e5f6ae143633498852bd26bd8bc0bf92b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/trace-forensics.md": [
+    "d4c0813388968c3445ed9ebf85621b37376f7891b4ff2f1d32755784c11c0063",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/visual-parity.md": [
+    "eea85223b90c3979988e85336c6bf51866eb4fb0560fbf653bbd3470b3df0c1e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/poteto-mode/playbooks/worktree-cleanup.md": [
+    "893e3f375c7aed9bc0bae84cb98fde6c542e72209a2c853ddabd0745a78b2b65",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-attack-the-premise/SKILL.md": [
+    "43da92e09827ff14531ffc0e19bf0b302ede620d690489570dfef6cd992a3946",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-attack-the-premise/agents/openai.yaml": [
+    "895c39d79e6d7f38cf0fc14f17998528f3da07f140ff4f0d272abe38e5eb7d30",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-boundary-discipline/SKILL.md": [
+    "3ca0401131a1af130bded46a78e161db18ed2b9f4644c593c12c90a447edf1ee",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-boundary-discipline/agents/openai.yaml": [
+    "ab277726e01e0c1d9136b72c190f022883f64249dbc79cd2d60833a9cff78213",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-build-the-lever/SKILL.md": [
+    "b7b6ace15419d56219dd553b3308888f809610095649ce8a12a8d04140d52ed4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-build-the-lever/agents/openai.yaml": [
+    "50bd52a4eb120fc6b74a128ee930d499db58a6adc19e2cf1476f03aef760c025",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-encode-lessons-in-structure/SKILL.md": [
+    "b5001824b05a796b62db40d07769682acb2bcf45f816499d99c82d89b0530779",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-encode-lessons-in-structure/agents/openai.yaml": [
+    "33f798b993c8d6dfdb48bf1d1f1be7470306401ef136319a7f861e7e93b9b795",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-exhaust-the-design-space/SKILL.md": [
+    "d22a78444a82503b28485db43be5024f336dddec8e6a8055c60ce08973fc0429",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-exhaust-the-design-space/agents/openai.yaml": [
+    "cd44e231c5e8dd405bc2d1747b4767ff68c07e99f15eb79cb41d2378515fc721",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-experience-first/SKILL.md": [
+    "9ca8cdd5253619dc3381b0abcbc393c70a3bc056cbade85f4578c4f839d10ffb",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-experience-first/agents/openai.yaml": [
+    "7b2d0857d58d640c30eedf243349735eeaade6936306e0e64b4edc62bbbaf994",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-explain-the-number/SKILL.md": [
+    "c3da197fd3b4204ccaafbd30851195904f43ab8d26b6917a426dbd869de71e8b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-explain-the-number/agents/openai.yaml": [
+    "cbaf2be6a2dfe7b9fc633a01e4106dfb0ea21693a47a9667c28c0d1dc6193028",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-fix-root-causes/SKILL.md": [
+    "1c1d75363c2676090e012012ac3f74b85e7e6297d9f6fc6f8cc165c9ed49321f",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-fix-root-causes/agents/openai.yaml": [
+    "d4e4ef267313cda8d7d0556993f84261df039e87dd10c2b143080af7d67e6ee4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-foundational-thinking/SKILL.md": [
+    "71c49dfe12c789847fea005f7c2a3a7a26d7858c356a41a3e0b3ad17742857e0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-foundational-thinking/agents/openai.yaml": [
+    "e2bf04a8e8947adc5132531ab51b7f485598b49b83cdac6d8f53c7c9893bec3d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-guard-the-context-window/SKILL.md": [
+    "28b888b5742ee135aa4bb52a02b92ab62c2b4513ab79dc86ec7ee6e5da8d2c25",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-guard-the-context-window/agents/openai.yaml": [
+    "af3eb34cec0379d62321ee15f17163f831f29b122a26e455e996a765f6f30ed2",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-laziness-protocol/SKILL.md": [
+    "67bf83218cc570d5dee36196f151387d1aa7717908e2d946c2257ee9388d1010",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-laziness-protocol/agents/openai.yaml": [
+    "751da3bedd2eabe9cb6649c5ab4b4f126f6eeec18eb191b2bfdbcef3c5300bb9",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-make-operations-idempotent/SKILL.md": [
+    "3906acc53f14b4df83caf98a2edba94a6fe6a34f996febbe592b3c970c88a0f4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-make-operations-idempotent/agents/openai.yaml": [
+    "a651ae018aca2ea53ad9be2c7ac8193cd88ac708234de6ab7dd90395312d9026",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md": [
+    "734555756cdf621d1a3f5a7793eeebbc6e71b25b1d9a105e03fe4f3e50993bbc",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-migrate-callers-then-delete-legacy-apis/agents/openai.yaml": [
+    "7be635ad0fad0de7903267bb6bd58ac350702429923e2c42d15cd46811aa0141",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-minimize-reader-load/SKILL.md": [
+    "f882deb4ea2d912a5ba78fe3c8acb06a2c30bc4f4641d363429392ab4335c764",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-minimize-reader-load/agents/openai.yaml": [
+    "bf9fa6c44c608b245ee1e833fee9048d09613c45c068647a03fe3cb35c4db914",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-model-the-domain/SKILL.md": [
+    "a81cd0968aebd7f2d0dcc872576c2fabbf1e043301a7f45e3e078b6f3750f8ad",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-model-the-domain/agents/openai.yaml": [
+    "cbef1a6c4a0a0627e84bd6efe11ada6e1b7c98a37e09d3388cc2d8940f52140b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-never-block-on-the-human/SKILL.md": [
+    "ccf8f6b252f6fbd5dd7bef5b2df46dbe9a414d5a1a9944b6e787f4a3f50b3da0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-never-block-on-the-human/agents/openai.yaml": [
+    "963022f11d9ae6011626dc078ff9da7ca0fc4754de31766aa61f5656508edc02",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-outcome-oriented-execution/SKILL.md": [
+    "0d0733fa9205ab100e5827b2c2830ff96269994acd7c8205f474303627343f77",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-outcome-oriented-execution/agents/openai.yaml": [
+    "79e0fc61152ecea6bba1f9de028631c679f627fe01cf68f96c6105185443bbe6",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-prove-it-works/SKILL.md": [
+    "1e6da39750b336084c7ba441500c83933643f0e0046ae6cdd6a937bca118bb21",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-prove-it-works/agents/openai.yaml": [
+    "6712592dc1a9add0be37dce9f12c0fc0aa240c64a8d488817aceccf43da7abbb",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-redesign-from-first-principles/SKILL.md": [
+    "e6e9695485bd2f2c935727ee30c70f8cee1083f1453c96c9baa5db4dc2e09d39",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-redesign-from-first-principles/agents/openai.yaml": [
+    "7d120204480300bb3e9422adad6ef66dc1baa2e5c3cb319b2a69dff0766c7266",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-separate-before-serializing-shared-state/SKILL.md": [
+    "c6cb78f97b397f0bb117d05d50410e5895d2a0ade4b6dff96bc20d1a81784129",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-separate-before-serializing-shared-state/agents/openai.yaml": [
+    "05d74802cc70b82ccde421c9b8a8decbb217a16f422aec11e864aab2ad5ab3a4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-sequence-verifiable-units/SKILL.md": [
+    "b2ebe068e80ac6f7c01141d5e2ec8f0416e8655a236d723e90486844bb95f30b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-sequence-verifiable-units/agents/openai.yaml": [
+    "538a1b2eb91e1a0db7454de43809a03e95f7d32f25423f7a3399846889da881b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-subtract-before-you-add/SKILL.md": [
+    "5248b1fc222729412ab27751e5a80503063f69653a128f6bf4ab20623fb9406f",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-subtract-before-you-add/agents/openai.yaml": [
+    "55605124f08c9e772370d56998cd4dbb1ed235592a620b824f67dee84758d88b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-test-behavior-not-implementation/SKILL.md": [
+    "366f9de9e3922b3092a91f6c957f09535b58870a6f357e398226bc42d6c5cbac",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-test-behavior-not-implementation/agents/openai.yaml": [
+    "07c1a3e11e5e608b5a6c4fd132322b07bd2f6f609302499d195e869b12fbe578",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-type-system-discipline/SKILL.md": [
+    "82f039e8e206fcb66fc6804d1fdb0c2812e20366892d290f413abb9a02b695fe",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/principle-type-system-discipline/agents/openai.yaml": [
+    "ef5647f8a2a39aed363242f1beedd69d53ac3e5f695f6dd6a190e99aea837e9a",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/recall/SKILL.md": [
+    "8f3552f6949554182fe3a6a8faf210f705dec0e4e49b544eaafe610a53cd05b5",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/recall/agents/openai.yaml": [
+    "b2a9c6aa90a0b20892fdf2e724b9b48e508ff801043691375c91fe3d4c2333ce",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/reflect/SKILL.md": [
+    "69e442514ab50b0a5e1abc0cabae573d9e0a31c299c92d255f3ce94c2e58db3b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/reflect/agents/openai.yaml": [
+    "490fe60d6f38276be473f20ce1be77343c191f938f9513bc9c303ae0c784f139",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/reframe/SKILL.md": [
+    "c03303cac5fdc26808c24a9e52a33f6e873fb5db06cebc90462e6f1e4afdcee0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/reframe/agents/openai.yaml": [
+    "869a2a917ed06ce6eceb376e3b384637ddd75541bded2e0e930957ada57c25ab",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/setup-pstack/SKILL.md": [
+    "211f59c6a1784db7ca44131778a0b06e5c560cac85dabbe818a73d2375211d40",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/setup-pstack/agents/openai.yaml": [
+    "23404f3a33cac891179c48bf1e60467b242b497bd473e21c2c6d823f8328957e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/sharpen/SKILL.md": [
+    "cc6c1aca63991eb634c0bfc5805691a3e73802a836250dfd5a6aab62759e170b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/sharpen/agents/openai.yaml": [
+    "5f8d7a8bc5450cefb3523d1ae3c39df330f0437e50735e9612502d48015d5a9c",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/show-me-your-work/SKILL.md": [
+    "ce9ed56e35092e0c0a5349d1fe6410be0d4ff2cf6d4b0d66719c620ae382177d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/show-me-your-work/agents/openai.yaml": [
+    "8b2fdd024663b7226f94adf0a4328217c74b39410ea6c33ecbafc6fabb57e95f",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/show-me-your-work/references/decision-log-template.tsv": [
+    "6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/show-me-your-work/scripts/log.sh": [
+    "a65a4bc5fb7cdeadbdb7b7ff1ca4682f4d9c42420942b2977cd17b46c4ac338e",
+    493
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/SKILL.md": [
+    "529213fbb3b93d5795451a555c36bacd9936c00380f0f8a8eef41ba8f3b0b4cb",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/agents/openai.yaml": [
+    "d8f1f306a330e63416f417976b4a29867fc47c01a6af6dfe970156d1e2a39ccd",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/references/render.md": [
+    "bc96fbf39d013fd8f580fba0a3a4edd49e939bf7e9c03f4f045cb6d13d897f84",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/backends/cfg.ts": [
+    "aea4d8766d214e7fa08f4881f1037319655e75eb56652e1b6d5d4f13a162e3e1",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/backends/mermaid.ts": [
+    "ce293d34ce3928d93329bd6d1a889d5722620008dae4339add79ef226c3f9b88",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/backends/plain-text.ts": [
+    "e2bedb855eb3806ec3fe7a7bfa49baa309fb4cf0da425b5fe1e0686268ce255a",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/backends/report.ts": [
+    "730b4048578ab0468e1581f16fec60b246e321161effb68e481efb373f0f2501",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/config.ts": [
+    "5eeab1e755f20a2c83b408c6503fdc9c6b10c971d8dedad3f912bd15f9763daf",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/dot.ts": [
+    "cd2e681ff58c759ddeaa17c2f3d4af1f0c3e71273566be555187b5d0e7767dac",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/marks.ts": [
+    "eb0120e61a4004a435c7b7c46916da9dc8b2fa8696ed0d3eb64dc953fed3ab11",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/messages.ts": [
+    "36bfc6fb3ffa86897661efb2aa67bd95b55a4da9a3e952831f6e0668826b4b92",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/spec.ts": [
+    "450cdfc8d0577a96818ca3697efebbbf70b530a4ba7e3eee03cf1ba8d3f1a0fd",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/trace.ts": [
+    "7d083cf89b81c41556fc3fd5f07019886e0f6783c632475e7181ac4b81887367",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/value.ts": [
+    "7c54be394b7a10f60591858a0f08fb1e8dc0941df1f38ede07fbe7719ff56da0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/verdict.ts": [
+    "0d0a9d6b6d6da5a7c48851b86d9d041f22982404dda6288795a1715138d7008b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/frontends/view.ts": [
+    "2c0af8939321c5aaed4b6ecac8ce6a98d0e6774d8bd15d4b02fe4f406b8c9620",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/ir.ts": [
+    "5602beca4e4ac08421cfa07e4da989f0e75439f1d136cc923226909e771dc7ff",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/janitor.ts": [
+    "defac41e4cbfca3044c5078c544a0667f857a610c500c5ec96cb3bfaeec7120b",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/kill.ts": [
+    "058df69d1184029e55d7e81b4fd37a6dc8557c9208979fb7032482d5ab0db448",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/Extract.lean": [
+    "61facbc8670af16694ce8ebdf46d1952f2cc17ccb21fcbdda7bb913f638a973e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/backends/lemma-chart.ts": [
+    "c90c125007747336a47c49c5c07fdbb414fd77773d7f58f1d526fd92a05472e4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/backends/mermaid.ts": [
+    "d199fc34b2d7fe880ccccdfb19c2a27808d9cbbaf9300b5ae84034f369d70e7d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/backends/proof-chart.ts": [
+    "e6655614a47d6319579588899daa59ebb45806721e0d04504b26e12d276de9f3",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/backends/report.ts": [
+    "794fc1df2b7321d6d8f3c3e3879f84b50c29fffbdc7018c91a611d7508fa05c2",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/frontends/facts.ts": [
+    "cbeff21342242e5ed0f714e5c3c930ca3dcf40513bdf89bd1b0fa9f5eb505759",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/frontends/view.ts": [
+    "deaaf238594b757b95ecf1632411b4b61bf6a34e78421535e839a9fe718e8260",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/ir.ts": [
+    "98cd1b1ee803e6ff91610e630dd371330571664ae2053c64cf932b6dd84a0503",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/attribute.ts": [
+    "dbe3315db2d3dcb32998dbed0cfeec6bc5360b55dbc3e4fee4c5f12e079176ab",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/blocks.ts": [
+    "109a3e45ee6f27f986e55ac327a47939615c67b55f8ee4ff9ab7850b58ebfe99",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/budget.ts": [
+    "49869391e08720abb1e75e5dc8ebf1fe83ed83f80d8810d8b6628d10f27cfae9",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/check.ts": [
+    "89cae883e2e5592abfff145ad1286c12953d7a5476eb68da747c7fc4d7fc0ace",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/contract.ts": [
+    "f5ff285e501409e3e7f9b2e36d6ff275e2e2bc2b9f856a9367adf684e0c27911",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/fold.ts": [
+    "02ad1e9839a7b8cd531311ff4354a63b47537682d9ab142aa010bcc4579ca907",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/inline.ts": [
+    "bbf380d3d6808c8cb728c4f42cfbd8418514903f656916d8ad7a2f01d53d6ba0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/mark.ts": [
+    "4516f74b77b0881d1c835daa1d963d8524d270e38c00da0741479d9b0e991a45",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/reduce.ts": [
+    "ad0c7405e9362ddc32d609fcefbc290270046bcf693f022ab9e419221de16151",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/trust.ts": [
+    "ca1796c6b94d6ab25025d0b27ea4944973ec24ad4a594fb80a20e507097d848c",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/passes/view-lemmas.ts": [
+    "c119f8fcc76dfcf8e0fae348abd44772dd37fdbab710d86725b6eec9a49310f8",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/pipeline.ts": [
+    "d52436adf46a06c01d14e587a5ef1b2067647927415f82726fb4e6ad44791a2e",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/run.ts": [
+    "ae42db5267daf109f64c73908bcec379908582862091a34273324303cf148257",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/lean/toolchain.ts": [
+    "765eb8738cd597b8b07618d121677e96729ccfdb7b9b8e182f0caacfc9add65d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/package.json": [
+    "2c36842f391275b0f343a38947560adee155fab4a744eacef1e595e9f07c4e3d",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/annotate.ts": [
+    "dc8eeee09c3a9a0c060f32fb1d554e01bd80e5265751cdeb041ef3e19561b92a",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/label.ts": [
+    "b5ef402369c5e7846be1fd39165e95cbfe715fc36eb9331a0401b26523c539c9",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/lift.ts": [
+    "8977dddc6c93bb2e3914d5b50760eb66876107ba51e2b8cf9e18611b4c40c89c",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/loop-check.ts": [
+    "07d459385849aa35834040bf34e279c39baba68244ec9da17c57703a6ee8e2d4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/paths.ts": [
+    "9af1066b007ef86cb05c5e278eef09f090f1e46eb91d356e5146edbd4fee4ec7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/reach.ts": [
+    "b52b38f926814937b733221b40bd31075a69a2fb91ecbce2164752a8684bc5d6",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/region-check.ts": [
+    "8a6e0618740a14bb7048f6563b4324958177f4685d4d6d90364cc6245b1498b4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/passes/regions.ts": [
+    "d740ebfdbb5ec7b4984412a635a596b43af7a77b8bcb49a1463c8afa75299f72",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/pipeline.ts": [
+    "8aa8d9295ab6762f7f2ffae91a0aee98b1a1314747c875edba4598fdab8ed543",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/run.ts": [
+    "fb6ec4a1835a15e6e72df28bb932b8df5a4c04c5de6f9c270fd63ff5cd148dc7",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/statechart": [
+    "aeffb7077850fd4c225e3d18049ca6ed7b988cf48e88cd8463526a7feaa74d13",
+    493
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/statechart.ts": [
+    "52c00116bfb1a956882f00923c14c88c560a0fb6989953da746447cae25649a6",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/tsconfig.json": [
+    "6bb2af53f7b251328e6117cd4fb761468dc4d4b96085d31a19304ccb73c32cc1",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/statechart/scripts/worker.ts": [
+    "9a2ef071a41d68a93d67b4723558307d09bfbf9ff7c17591d5d797710a589f58",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/swarm/SKILL.md": [
+    "42a46a93968bcea37210b480bd6a4ef6e8e2491d56ce58a27ef57369caac6ba8",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/swarm/agents/openai.yaml": [
+    "4d7cc39d274145bf1c3c34812fc2adb99ec0db2bcc0d57146082bb5117a18b3a",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/tdd/SKILL.md": [
+    "00bcb6bbaee3010c85d8531855b3f245490796b8a45303080e4528c289528cf4",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/tdd/agents/openai.yaml": [
+    "26719968ed88464f1ea6a486672d4330ce5d493f3990b19bff0e2bd48d93ad06",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/teach/SKILL.md": [
+    "9bef6b9e02b6a95467e98b6a3ad2691b94c367ab44945b077ea683babfabd576",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/teach/agents/openai.yaml": [
+    "792c9072efc21feb8f3797169df2516eb571d8ce09597540a32ba0a37058d6e0",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/technical-writing/SKILL.md": [
+    "8218b29dbe2985b7c4fa55c49171a583e7d6cbb5098f16833988c8abfc1b4ebf",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/technical-writing/agents/openai.yaml": [
+    "f890da8274d28b96fc5b74676f7e148ce1e836959d60b10571c6b33ff94e4073",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/typescript-best-practices/SKILL.md": [
+    "853f345e55336412bf17ee1eaa075794fb14149e2fb56af88c6c06a893965043",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/typescript-best-practices/agents/openai.yaml": [
+    "3383139708d34c8894fffa85edaed2564d36ab94bf335fff0a37cb36842d03c8",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/typescript-best-practices/references/patterns.md": [
+    "12e70c9419a8b3f5d6a1ab80e272c1f00a43ac0b3bbf72d68199033570e5de77",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/unslop/SKILL.md": [
+    "c3516cf99052cd4a066f63f4bbcef3569289711696dd928e5bb20b5b9f168166",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/unslop/agents/openai.yaml": [
+    "2597d6b63f093e5c67e62ecea135138e93b04c4f02be15aef9cc679eab44ddb2",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/why/SKILL.md": [
+    "7ba0ff62523c5049d436a6ebe7fcfac2fb0a6e7c482434881f5f8fc6c008f701",
+    420
+  ],
+  "plugins/ai-workflow-toolkit/skills/why/agents/openai.yaml": [
+    "a3ab8b4253748e4d322ecd8fb9e4105121285c9aa3d37b0a1d2a1d3c7d8903b5",
+    420
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "比较备选设计 · 通用"
+  short_description: "【通用】面对未知设计，制作少量可比较的原型再决定。查看适用场景和验证方法"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-exhaust-the-design-space 面对未知设计，制作少量可比较的原型再决定。"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,6 @@
+interface:
+  display_name: "隔离共享状态 · 通用"
+  short_description: "【通用】并发工作前先拆分共享写入目标，再决定是否串行"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-separate-before-serializing-shared-state 并发工作前先拆分共享写入目标，再决定是否串行。"
+policy:
+  allow_implicit_invocation: false

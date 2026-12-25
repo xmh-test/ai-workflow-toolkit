@@ -1,0 +1,34 @@
+{
+  "name": "ai-workflow-toolkit",
+  "version": "0.1.0",
+  "description": "基于 pstack 的通用工作流。按需选择工程原则、独立验证、工作复盘、技能精简和盲评。",
+  "license": "MIT",
+  "author": {
+    "name": "AI Workflow Toolkit contributors"
+  },
+  "keywords": [
+    "pstack",
+    "workflow",
+    "principles",
+    "review",
+    "evaluation",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI Workflow Toolkit",
+    "shortDescription": "通用工程原则、任务执行与技能持续改进",
+    "longDescription": "适用于代码、文档、调查与日常工作。技能入口标注工具条件，原版和本地适配分别管理。通过 poteto-mode 选择流程，poteto-help 查看依赖。",
+    "developerName": "AI Workflow Toolkit contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "使用 $ai-workflow-toolkit:poteto-help 查看适用的技能，说明哪些需要外部工具。",
+      "使用 $ai-workflow-toolkit:poteto-mode 为这项工作选择合适的流程，按真实产物验证。",
+      "使用 $ai-workflow-toolkit:reflect 复盘本次纠正，只给可复用的改进建议。"
+    ]
+  }
+}

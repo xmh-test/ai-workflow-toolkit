@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工作流与工具清单 · AI Workflow Toolkit</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182e30;background:#f6f7f3;font:15px/1.65 system-ui,"PingFang SC",sans-serif}
+main,header>div{max-width:1200px;margin:auto;padding:30px 4%}header{background:#123d3b;color:white;border-top:5px solid #c6eb86}
+header span{font:600 12px monospace;letter-spacing:2px;color:#c6eb86}h1{font-size:clamp(24px,4vw,36px);margin:10px 0 3px;letter-spacing:1px}header p{color:#d0e8df;font-size:14px;margin:3px 0}
+input,select,button{font:inherit;color:inherit;background:white;padding:9px 14px;border:1px solid #cdd7d2;border-radius:7px}
+input{flex:1;min-width:180px}button{cursor:pointer;padding:6px 12px;font-size:14px}button:hover,button.on{background:#155d53;color:white}
+nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}#total{margin-left:auto;font-size:14px}
+small,.hint,td p{color:#536a68;font-size:13px}.hint{margin:14px 0}.wrap{overflow:auto;border-radius:10px;border:1px solid #dbe1d8}
+table{border-collapse:collapse;width:100%;background:#fff;text-align:left;min-width:720px}
+th{background:#e5ece5;font-weight:600;font-size:14px}td,th{padding:16px 18px;vertical-align:top;border-bottom:1px solid #e7ece5}
+td:nth-child(1),td:nth-child(4){width:12%;white-space:nowrap}td:nth-child(2){width:34%}tr:hover{background:#fbfcf5}
+code{color:#176358;font:13px/1.45 ui-monospace,monospace;word-break:break-all}td p{margin:5px 0 0}td a{color:#0d665a;font-size:14px}code,small{display:block;margin-top:4px}
+.tag{display:inline-block;border-radius:5px;padding:2px 9px;font-weight:600;font-size:13px}.t0{background:#def3df;color:#21683d}.t1{background:#e2effd;color:#26578b}.t2{background:#fff0cc;color:#7c5610}.t3{background:#f6e2ee;color:#893466}
+details{background:#e7eee8;border-radius:8px;margin:22px 0;padding:14px 20px}summary{font-weight:600;cursor:pointer}
+@media(max-width:750px){table,tbody,tr,td{display:block;min-width:0}thead,tr[hidden]{display:none}
+tr{padding:14px;border-bottom:1px solid #ceded7}td,td:nth-child(n){padding:4px 0;width:auto;border:0}
+td small{display:inline;margin-left:7px}.bar input{flex-basis:100%}nav{gap:5px}button{padding:5px 9px}}
+</style>
+<header><div><span>AI WORKFLOW TOOLKIT　/　CODEX</span><h1>工作流与工具清单</h1>
+<p>pstack 0.15.51　·　3f7f415a49　 /　60 个技能　 /　22 个内置流程</p></div></header>
+<main><div class="bar"><input type="search" id="q" placeholder="搜索用途、命令或软件，如 Git、复盘、Lean" aria-label="搜索"><select id="kind" aria-label="类型"><option value="">所有类型</option><option value="技能">只看技能</option><option value="流程">只看流程</option></select><select id="group" aria-label="分组"><option value="">所有分组</option><option>原则·核心</option><option>原则·架构</option><option>原则·验证</option><option>原则·协作</option><option>原则·改进</option><option>调度</option><option>设计</option><option>理解</option><option>协作</option><option>验证</option><option>改进</option><option>沟通</option><option>集成</option><option>流程</option></select></div>
+<nav><button class="on" aria-pressed="true" data-kind="">全部</button><button data-kind="通用" aria-pressed="false">通用 · 38</button><button data-kind="按需" aria-pressed="false">按需 · 22</button><button data-kind="依赖" aria-pressed="false">依赖 · 21</button><button data-kind="平台" aria-pressed="false">平台 · 1</button><span id="total" role="status"></span></nav>
+<div class="hint">通用 · 无指定外部软件　 /　按需 · 只有特定步骤要工具　 /　依赖 · 完整结果需要工具或独立环境　 /　平台 · 外部平台专属，当前仅交接</div>
+<div class="wrap"><table><thead><tr><th>工具条件</th><th>名称与调用方式</th><th>需要准备什么</th><th>上游对照</th></tr></thead><tbody><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>最小必要改动</b><code>$ai-workflow-toolkit:principle-laziness-protocol</code><p>控制修改规模，先判断能否删去多余代码或步骤</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-laziness-protocol/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>基础设计</b><code>$ai-workflow-toolkit:principle-foundational-thinking</code><p>选择核心数据结构，确认并发参与方究竟共享哪些状态</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-foundational-thinking/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>从第一性原理重新设计</b><code>$ai-workflow-toolkit:principle-redesign-from-first-principles</code><p>需求改变时检查旧前提是否仍成立，比较从头设计的结构</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-redesign-from-first-principles/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>质疑前提</b><code>$ai-workflow-toolkit:principle-attack-the-premise</code><p>相同前提下连续修复失败时，单独验证该前提</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-attack-the-premise/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>先精简再扩展</b><code>$ai-workflow-toolkit:principle-subtract-before-you-add</code><p>扩展功能前先识别冗余校验、无用引用和重复实现</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-subtract-before-you-add/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>降低理解成本</b><code>$ai-workflow-toolkit:principle-minimize-reader-load</code><p>让维护者少追踪隐式状态、层层转发与过长作用域</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-minimize-reader-load/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>围绕目标推进</b><code>$ai-workflow-toolkit:principle-outcome-oriented-execution</code><p>分阶段迁移时对齐目标状态，避免短命的过渡代码</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-outcome-oriented-execution/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>体验优先</b><code>$ai-workflow-toolkit:principle-experience-first</code><p>产品范围或交互存在取舍时，优先保障用户的完整体验</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-experience-first/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>比较备选设计</b><code>$ai-workflow-toolkit:principle-exhaust-the-design-space</code><p>面对未知设计，制作少量可比较的原型再决定</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-exhaust-the-design-space/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·核心" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·核心</small></td>
+        <td><b>构建复用工具</b><code>$ai-workflow-toolkit:principle-build-the-lever</code><p>把重复手工操作和验证转成可复跑的方法或工具</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-build-the-lever/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>领域建模</b><code>$ai-workflow-toolkit:principle-model-the-domain</code><p>状态与分支分散时，建立统一的领域数据结构</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-model-the-domain/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>边界校验</b><code>$ai-workflow-toolkit:principle-boundary-discipline</code><p>在配置、命令行及外部输入边界处理校验和错误</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-boundary-discipline/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>类型约束</b><code>$ai-workflow-toolkit:principle-type-system-discipline</code><p>设计接口和类型时限制非法状态，覆盖全部合法分支</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-type-system-discipline/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>操作幂等</b><code>$ai-workflow-toolkit:principle-make-operations-idempotent</code><p>设计重试和生命周期操作，让中断重跑收敛到同一结果</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-make-operations-idempotent/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>迁移调用方</b><code>$ai-workflow-toolkit:principle-migrate-callers-then-delete-legacy-apis</code><p>替换内部接口时，核验调用方迁移与旧接口退出条件</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·架构" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·架构</small></td>
+        <td><b>隔离共享状态</b><code>$ai-workflow-toolkit:principle-separate-before-serializing-shared-state</code><p>并发工作前先拆分共享写入目标，再决定是否串行</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·验证" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·验证</small></td>
+        <td><b>真实结果验证</b><code>$ai-workflow-toolkit:principle-prove-it-works</code><p>交付前核验真实产物、执行路径、数据值或实际差异</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-prove-it-works/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·验证" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·验证</small></td>
+        <td><b>定位根因</b><code>$ai-workflow-toolkit:principle-fix-root-causes</code><p>从现象向前追踪第一处偏差，查证形成错误的机制</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-fix-root-causes/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·验证" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·验证</small></td>
+        <td><b>按可验证单元推进</b><code>$ai-workflow-toolkit:principle-sequence-verifiable-units</code><p>将复杂变更拆成可以分别复核的小步骤</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-sequence-verifiable-units/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·验证" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·验证</small></td>
+        <td><b>验证可观察行为</b><code>$ai-workflow-toolkit:principle-test-behavior-not-implementation</code><p>选用外部可观察结果，让内部重构不破坏正确的测试</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-test-behavior-not-implementation/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·验证" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·验证</small></td>
+        <td><b>解释测量结果</b><code>$ai-workflow-toolkit:principle-explain-the-number</code><p>发布数据前确认限制因素、测量对象和潜在干扰</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-explain-the-number/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·协作" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·协作</small></td>
+        <td><b>控制上下文</b><code>$ai-workflow-toolkit:principle-guard-the-context-window</code><p>处理长文件和多阶段任务时划分范围，保留关键信息</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-guard-the-context-window/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·协作" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·协作</small></td>
+        <td><b>减少无谓等待</b><code>$ai-workflow-toolkit:principle-never-block-on-the-human</code><p>在既有授权内自主推进可逆工作，识别不可逆操作</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-never-block-on-the-human/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="原则·改进" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>原则·改进</small></td>
+        <td><b>把经验落实到机制</b><code>$ai-workflow-toolkit:principle-encode-lessons-in-structure</code><p>将反复遇到的问题转成数据约束、检查或回归测试</p></td>
+        <td>原则本身无需特定软件，具体操作遵循所在任务的工具与授权范围</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-encode-lessons-in-structure/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="调度" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>调度</small></td>
+        <td><b>工作模式</b><code>$ai-workflow-toolkit:poteto-mode</code><p>按任务选择原则、专项技能与流程，核实交付证据</p></td>
+        <td>只读分析无需软件。执行前按对应流程检查实际工具与权限<p>上游 · Cursor Task、模型规则、cursor-team-kit 的 deslop、control-cli、control-ui，按流程选用</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="调度" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>调度</small></td>
+        <td><b>技能导航</b><code>$ai-workflow-toolkit:poteto-help</code><p>根据要交付的结果推荐技能、查看流程与限制</p></td>
+        <td>无外部软件要求<p>上游 · 上游介绍 Cursor 命令及外部插件，本版查询随包目录</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-help/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="调度" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>调度</small></td>
+        <td><b>能力配置</b><code>$ai-workflow-toolkit:setup-pstack</code><p>核对可用模型、执行能力和现有配置，给出角色分配建议</p></td>
+        <td>读取宿主可见能力或用户提供的配置。不会写全局模型规则<p>上游 · Cursor 模型选择器与 .cursor/rules，Claude Code 使用另一套约定</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/setup-pstack/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="调度" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>调度</small></td>
+        <td><b>设计新流程</b><code>$ai-workflow-toolkit:figure-it-out</code><p>现有流程不适用时，为复杂任务设计可审计的执行路径</p></td>
+        <td>按交付物选择验证工具，缺工具则标出未验证步骤<p>上游 · 上游使用工作树、代理评审与决策日志</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/figure-it-out/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="设计" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>设计</small></td>
+        <td><b>架构比较</b><code>$ai-workflow-toolkit:architect</code><p>在编码前比较数据结构、模块职责与调用方接口</p></td>
+        <td>无需固定软件，争议方案可在允许时使用 arena<p>上游 · 上游争议设计会转交多模型评选</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/architect/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="理解" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>理解</small></td>
+        <td><b>解释实现</b><code>$ai-workflow-toolkit:how</code><p>解释代码现在如何工作，定位职责、调用路径与扩展位置</p></td>
+        <td>需要相关源码或可读片段，动态行为另需可复现实例<p>上游 · 上游委派只读 Task，当前会话也可直接追踪</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/how/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="理解" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>理解</small></td>
+        <td><b>追溯决策</b><code>$ai-workflow-toolkit:why</code><p>从变更记录解释设计动机、历史回归和阈值来源</p></td>
+        <td>Git、PR 记录或用户提供的原始决策材料，缺少证据就标记未知<p>上游 · 仓库历史与评审服务可按实际来源替换</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/why/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="理解" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>理解</small></td>
+        <td><b>复述目标</b><code>$ai-workflow-toolkit:in-your-own-words</code><p>用自己的话确认用户的目标、问题及预期结果</p></td>
+        <td>无外部软件要求</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/in-your-own-words/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="理解" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>理解</small></td>
+        <td><b>优化任务描述</b><code>$ai-workflow-toolkit:sharpen</code><p>结合原始材料、专业方法与独立验收依据改写提示词</p></td>
+        <td>只交付改写后的请求，不自动执行其内容</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/sharpen/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="理解" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>理解</small></td>
+        <td><b>核实专业术语</b><code>$ai-workflow-toolkit:reframe</code><p>从相邻领域找到专业术语，核查出处并重写需求</p></td>
+        <td>完整结果需要可访问的原始文献或网页检索。无法打开时省略未核实的引文<p>上游 · 上游要求逐个打开来源链接</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/reframe/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="理解" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>理解</small></td>
+        <td><b>恢复工作上下文</b><code>$ai-workflow-toolkit:recall</code><p>从限定的历史记录和当前状态恢复某一主题的进展</p></td>
+        <td>当前会话、用户指定的记录或授权连接器。缺少历史就限定结论范围<p>上游 · Cursor agent-transcripts、Git、gh、MCP 仅在相应来源存在时使用</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/recall/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="理解" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>理解</small></td>
+        <td><b>讲解原理</b><code>$ai-workflow-toolkit:teach</code><p>用实现路径与决策证据说明一个概念或系统</p></td>
+        <td>文本即可。Mermaid 渲染及截图可选<p>上游 · 上游以 how、why、unslop 组合讲解，支持图示</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/teach/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="协作" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>协作</small></td>
+        <td><b>多方案评选</b><code>$ai-workflow-toolkit:arena</code><p>为相同任务产生独立候选，匿名比较并整合经验证的优点</p></td>
+        <td>完整评选需相互隔离的候选、独立评审与相应授权。单会话方案比较须明确标识<p>上游 · Cursor Task、多模型、Git worktree，异厂商评委适用于主观盲评</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/arena/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="协作" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>协作</small></td>
+        <td><b>并行分工</b><code>$ai-workflow-toolkit:swarm</code><p>将工作拆成互不干扰的分片，核对每份报告与汇总结论</p></td>
+        <td>并发需可用且获准的多代理和隔离空间。串行只可作为明确标注的替代<p>上游 · 原版使用 Cursor Cloud Agents、云分支及模型规则</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/swarm/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="协作" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>协作</small></td>
+        <td><b>质疑式审查</b><code>$ai-workflow-toolkit:interrogate</code><p>独立质疑一份变更，用可复现实验筛选真实问题</p></td>
+        <td>完整多模型评审需要独立模型和目标运行环境。缺少时仅做单方复核<p>上游 · 上游 Task 评审组、独立工作树、项目测试命令</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/interrogate/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="验证" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>验证</small></td>
+        <td><b>变更影响分析</b><code>$ai-workflow-toolkit:blast-radius</code><p>从一处改动追查外部调用与不变量，验证潜在回归</p></td>
+        <td>静态分析只需差异与源码，证明行为需项目运行环境<p>上游 · 上游要求用运行中的代码验证关键假设</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/blast-radius/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="验证" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>验证</small></td>
+        <td><b>基准测量复核</b><code>$ai-workflow-toolkit:benchmark-checklist</code><p>审查性能数据、限制因素、误差及端到端意义</p></td>
+        <td>有记录即可审阅，重测按平台选择性能工具<p>上游 · 示例 top、pidstat、运行时 profiler，非统一必装</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/benchmark-checklist/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>先复现后修复</b><code>$ai-workflow-toolkit:tdd</code><p>局部测试成本可控时先运行失败样例，再修复并复跑</p></td>
+        <td>需项目已有测试运行器或可执行复现。不能运行时列出替代验证与缺口<p>上游 · 无指定测试框架</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/tdd/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>建立项目验证技能</b><code>$ai-workflow-toolkit:create-verification-skill</code><p>按真实用户流程生成可复跑的项目验证技能与功能索引</p></td>
+        <td>要证明确实可用需目标应用、运行环境及界面、CLI 或接口驱动<p>上游 · Cursor 技能路径和界面控制工具已改用宿主可用方式</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/create-verification-skill/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>维护项目验证技能</b><code>$ai-workflow-toolkit:maintain-verification-skill</code><p>对照源码和真实运行记录修正功能索引与执行路径</p></td>
+        <td>需已有验证技能、对应版本的应用及驱动。缺设备时仅报告静态差异<p>上游 · 原版并行读源码并执行一次真实验证</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/maintain-verification-skill/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>建立形式化验证</b><code>$ai-workflow-toolkit:create-formal-verification-skill</code><p>选择具体性质，建立有范围约束且可重跑的形式化验证</p></td>
+        <td>按项目选模型检查器、证明助手或 SMT 工具，工具不可用时只交验证设计<p>上游 · 工具由验证性质决定，可用 TLC、Lean、Z3 等</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/create-formal-verification-skill/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>更新形式化验证</b><code>$ai-workflow-toolkit:maintain-formal-verification-skill</code><p>对照实现变化检查模型、性质、工具链与证明是否仍有效</p></td>
+        <td>需已有验证资产与原验证器，可用历史差异或基线快照<p>上游 · 视项目约定使用 Git 及特定版本的形式化工具</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/maintain-formal-verification-skill/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="验证" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>验证</small></td>
+        <td><b>验证并绘制状态图</b><code>$ai-workflow-toolkit:statechart</code><p>把 TLA+ 模型或 Lean 4 证明转为带反例或缺口的图</p></td>
+        <td>Node 22.18 至 22.x 或 23.6+、Bun 1.1.5+、Deno 2+ 三选一。TLA+ 用 Java 11+ 与 TLC，设置 TLA2TOOLS 指向本地 JAR 或经 mise 联网安装。Lean 路径需 Lean 4.34.1 和 Lake<p>上游 · 原版 SVG 输出使用 pele@1.9.0。缺渲染器可交 Mermaid 源码。原生 Windows 用 Node</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/statechart/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="设计" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>设计</small></td>
+        <td><b>TypeScript 设计规范</b><code>$ai-workflow-toolkit:typescript-best-practices</code><p>审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式</p></td>
+        <td>阅读规则无需安装，验证需项目 TypeScript 编译器与配置<p>上游 · 原版按 .ts 和 .tsx 路径匹配，本版显式选择</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/typescript-best-practices/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="设计" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>设计</small></td>
+        <td><b>注释审查</b><code>$ai-workflow-toolkit:no-comments</code><p>独立核实冗余注释、过时描述和可执行约束</p></td>
+        <td>源码足以静态审查，独立评委需要获准的只读代理<p>上游 · 原版依赖 Comment Sicko 代理，当前适配为可复核的审查步骤</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/no-comments/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="改进" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>改进</small></td>
+        <td><b>复盘经验</b><code>$ai-workflow-toolkit:reflect</code><p>从当前任务的纠正与遗漏中提出长期有效的改进建议</p></td>
+        <td>当前会话即可。编辑已有技能需可写源码和相应授权<p>上游 · 上游使用 Cursor 技能路径，本版只定位用户维护的源码</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/reflect/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="改进" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>改进</small></td>
+        <td><b>防止重复错误</b><code>$ai-workflow-toolkit:correct</code><p>从已复现的重复错误建立约束和可验证的回归检查</p></td>
+        <td>用历史或给定反例定位，落实到项目时需其测试、类型或检查工具<p>上游 · 可选 Git 历史、评审记录、CI，未授权不改写或提交</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/correct/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="改进" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>改进</small></td>
+        <td><b>精简技能规则</b><code>$ai-workflow-toolkit:no-prose</code><p>识别重复说明、可机械执行规则及依赖判断的指令</p></td>
+        <td>清点只需文本。删除前需针对性验证，盲评需隔离会话<p>上游 · 上游多模型盲评使用 arena，本版按评估条件披露缺口</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/no-prose/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="改进" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>改进</small></td>
+        <td><b>提炼个人工作方式</b><code>$ai-workflow-toolkit:automate-me</code><p>从已授权材料整理稳定偏好，起草个人工作模式</p></td>
+        <td>用户给出的示例、当前会话或指定记录即可。只在指定范围使用历史<p>上游 · 原版用 Cursor agent-transcripts、create-skill、多代理。无需扫描账户目录</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/automate-me/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="沟通" data-level="按需" data-kind="技能">
+        <td><span class="tag t1">按需</span><small>沟通</small></td>
+        <td><b>记录决策依据</b><code>$ai-workflow-toolkit:show-me-your-work</code><p>为重要选择保留简短的事实、选项、证据及验证结论</p></td>
+        <td>随包 log.sh 需 Bash、date、tr 等常用命令。无 Bash 可使用 TSV 模板<p>上游 · 上游可关联 Git 工作树和 PR。记录可公开结论，不采集私密思考</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/show-me-your-work/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="沟通" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>沟通</small></td>
+        <td><b>同步当前进度</b><code>$ai-workflow-toolkit:ketchup</code><p>说明自上次用户消息以来完成的事项和仍待决定的问题</p></td>
+        <td>当前会话即可。图形展示按宿主支持选择<p>上游 · 可选 Mermaid、已有图像或外部 visualize 工具</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/ketchup/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="沟通" data-level="依赖" data-kind="技能">
+        <td><span class="tag t2">依赖</span><small>沟通</small></td>
+        <td><b>生成进展短片</b><code>$ai-workflow-toolkit:ketchup-video</code><p>将当前进度和现有证据组织成有字幕的无声短片</p></td>
+        <td>需可用的本地视频渲染及抽帧能力，例如 FFmpeg。缺少时交文字进度和待定项<p>上游 · 上游不限定具体编码器，需可检查成片</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/ketchup-video/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="沟通" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>沟通</small></td>
+        <td><b>技术写作</b><code>$ai-workflow-toolkit:technical-writing</code><p>按读者与任务组织技术文档、教程、参考和变更说明</p></td>
+        <td>无固定工具，沿用用户指定语言、格式和仓库约定<p>上游 · 英文文体细则只用于英文材料</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/technical-writing/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="沟通" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>沟通</small></td>
+        <td><b>精简文字</b><code>$ai-workflow-toolkit:unslop</code><p>清理模板化措辞和重复内容，保留原意、条款及数据</p></td>
+        <td>无外部软件要求<p>上游 · 英文写作样例按目标语言取舍</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/unslop/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="沟通" data-level="通用" data-kind="技能">
+        <td><span class="tag t0">通用</span><small>沟通</small></td>
+        <td><b>通俗改写</b><code>$ai-workflow-toolkit:bro</code><p>把上一条答复换成简明易懂的表达</p></td>
+        <td>无外部软件要求</td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/bro/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>保留正文</small></td></tr><tr data-group="集成" data-level="平台" data-kind="技能">
+        <td><span class="tag t3">平台</span><small>集成</small></td>
+        <td><b>Grok Bot 页面交接</b><code>$ai-workflow-toolkit:make-bot-ui</code><p>为通过 Webhook 唤起 Grok Bot 的页面准备交接与本地设计</p></td>
+        <td>真实接入需 Cursor Routines、Grok Bot、密钥交接及服务端。Codex 仅准备方案和模拟验证<p>上游 · 原生 update_state、secret-request、服务端运行环境与可选 Tailscale。此包不提供连接或部署</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/make-bot-ui/SKILL.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="通用" data-kind="流程">
+        <td><span class="tag t0">通用</span><small>流程</small></td>
+        <td><b>只读调查</b><code>$ai-workflow-toolkit:poteto-mode investigation</code><p>定位现状、来源、设计理由和证据边界</p></td>
+        <td>资料或快照即可<p>上游 · 原版调用 why 与 unslop</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/investigation.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>缺陷修复</b><code>$ai-workflow-toolkit:poteto-mode bug-fix</code><p>复现故障，排除竞争解释，修复后在同一入口复核</p></td>
+        <td>运行时证据需应用或可执行复现<p>上游 · 原版含 cursor-team-kit、Task、可选 Cursor Loop 和 PR 步骤</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/bug-fix.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>性能优化</b><code>$ai-workflow-toolkit:poteto-mode perf-issue</code><p>对固定负载建立基线并验证单次优化</p></td>
+        <td>实际运行器及 profiler，按平台选择<p>上游 · 上游使用控制技能、性能分析工具和可选 SQLite</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/perf-issue.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>迭代优化指标</b><code>$ai-workflow-toolkit:poteto-mode hillclimb</code><p>冻结测量方法，逐个假设验证并保留改进</p></td>
+        <td>可重复测量脚本，隔离环境和停止阈值<p>上游 · 上游使用 worktree 与逐次提交</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/hillclimb.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>运行时调查</b><code>$ai-workflow-toolkit:poteto-mode runtime-forensics</code><p>捕获正在发生的问题，定位机制与第一处异常</p></td>
+        <td>需获准使用目标进程的采样工具，按平台选择<p>上游 · 如 CDP、性能记录、堆快照等</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/runtime-forensics.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>分析现有性能记录</b><code>$ai-workflow-toolkit:poteto-mode trace-forensics</code><p>从文件和采样记录定位瓶颈与证据限制</p></td>
+        <td>需要原始记录和对应格式的解析器<p>上游 · 如 Node、SQLite、Perfetto 或平台专用工具</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/trace-forensics.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>功能开发</b><code>$ai-workflow-toolkit:poteto-mode feature</code><p>实现新行为，明确边界并验证使用结果</p></td>
+        <td>项目构建、测试或交互入口按目标选择<p>上游 · 上游使用 Task、UI 控制和 PR 流程</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/feature.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>保行为重构</b><code>$ai-workflow-toolkit:poteto-mode refactoring</code><p>先固定可观察行为再改变内部结构</p></td>
+        <td>需可比较的前后证据，运行依赖由项目决定<p>上游 · 上游使用 Task 与代码审查</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/refactoring.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>小型原型</b><code>$ai-workflow-toolkit:poteto-mode prototype</code><p>通过低成本原型比较备选设计</p></td>
+        <td>可按场景选择浏览器、渲染器或脚本<p>上游 · 上游可使用 control-ui</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/prototype.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>视觉对照</b><code>$ai-workflow-toolkit:poteto-mode visual-parity</code><p>比较同条件下的两份界面，确认差异来源</p></td>
+        <td>匹配的截图或捕获能力，必要时使用图像差异工具<p>上游 · 上游要求在目标界面反复复核</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/visual-parity.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="通用" data-kind="流程">
+        <td><span class="tag t0">通用</span><small>流程</small></td>
+        <td><b>编写技能</b><code>$ai-workflow-toolkit:poteto-mode authoring-a-skill</code><p>编写或修改技能，检查引用、选择条件及示例</p></td>
+        <td>可用内置技能创建器，缺少时直接按规范检查<p>上游 · Cursor create-skill 在 Codex 可对应 skill-creator</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>评估技能效果</b><code>$ai-workflow-toolkit:poteto-mode eval</code><p>用隔离样例比较改动前后，按预定标准盲评</p></td>
+        <td>机械项用可复跑的检查。主观盲评需匿名产物、独立会话与评委<p>上游 · 上游使用 arena、不同厂商的模型和受限的工作区记录</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/eval.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>跟进 PR</b><code>$ai-workflow-toolkit:poteto-mode babysit</code><p>按冲突、评审意见、持续集成顺序核实合入条件</p></td>
+        <td>需可读取 PR 与 CI 的授权连接器、gh 或 Origin CLI<p>上游 · 上游 watch-pr 需 Bun、commander，Bugbot 可选，Graphite 非必需</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/babysit.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>核验并合入</b><code>$ai-workflow-toolkit:poteto-mode shipping</code><p>复查目标提交与合入顺序，仅执行明确授权的合并</p></td>
+        <td>需 Git 与能查询及合并目标 PR 的服务、相应权限<p>上游 · 原版使用 gh 或 Origin、云验证，Graphite 可选</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/shipping.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>长任务执行</b><code>$ai-workflow-toolkit:poteto-mode autonomous-run</code><p>按可验证的阶段推进长任务，记录中断条件</p></td>
+        <td>当前会话可分阶段执行。无人值守依赖真实调度能力<p>上游 · Cursor Loop 为上游选项，无后台能力时不承诺继续</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/autonomous-run.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>独立 PR 交付</b><code>$ai-workflow-toolkit:poteto-mode autopilot-full</code><p>协调多项独立改动的复核，并在获准后逐项合并</p></td>
+        <td>需 Git、PR 服务、CI 与对应权限。并行需隔离代理<p>上游 · 上游云代理、gh 或 Origin、control-ui 或 control-cli，Graphite 可选</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/autopilot-full.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>准备关联 PR</b><code>$ai-workflow-toolkit:poteto-mode autopilot-stack</code><p>按依赖顺序准备可审查的提交，不合入</p></td>
+        <td>本地准备需 Git，创建远端 PR 需有权限的服务<p>上游 · 上游沿用 autopilot-full 的工具链，需区分工作树与分支</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/autopilot-stack.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="按需" data-kind="流程">
+        <td><span class="tag t1">按需</span><small>流程</small></td>
+        <td><b>接续工作</b><code>$ai-workflow-toolkit:poteto-mode session-pickup</code><p>还原已完成的工作、当前差异和下一步</p></td>
+        <td>用户提供的交接记录与当前现场，缺少历史可从快照继续<p>上游 · Cursor 会话和云代理记录须有可读取的授权来源</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/session-pickup.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="通用" data-kind="流程">
+        <td><span class="tag t0">通用</span><small>流程</small></td>
+        <td><b>安全暂停</b><code>$ai-workflow-toolkit:poteto-mode pause-safely</code><p>记录进度、未完成操作和恢复方式，保留现场</p></td>
+        <td>文本交接即可，进程处理限于本次启动的任务<p>上游 · 按需使用宿主任务管理能力</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/pause-safely.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="通用" data-kind="流程">
+        <td><span class="tag t0">通用</span><small>流程</small></td>
+        <td><b>多阶段计划</b><code>$ai-workflow-toolkit:poteto-mode multi-phase-plan</code><p>只制定里程碑、依赖与阶段验收方法</p></td>
+        <td>无外部软件要求<p>上游 · 关联 PR 和工期按实际需要选择</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>工作树清理</b><code>$ai-workflow-toolkit:poteto-mode worktree-cleanup</code><p>盘点 Git 工作树、未提交变更和可回收空间</p></td>
+        <td>Git 必需，模拟器盘点另需 macOS、Xcode 与 simctl<p>上游 · 原版审计还用 Bash、jq、gh 或 Origin 及 Cursor 历史，本版不调用其历史扫描脚本</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr><tr data-group="流程" data-level="依赖" data-kind="流程">
+        <td><span class="tag t2">依赖</span><small>流程</small></td>
+        <td><b>创建 PR</b><code>$ai-workflow-toolkit:poteto-mode opening-a-pr</code><p>核对差异、提交与验证结果，准备或按授权创建 PR</p></td>
+        <td>远端操作需 Git 加托管平台、认证和写权限<p>上游 · 原版使用 gh、Origin 或 Cursor PR 能力</p></td>
+        <td><a href="https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/opening-a-pr.md" target="_blank" rel="noopener">原文件 ↗</a><small>本地适配</small></td></tr></tbody></table></div>
+<p id="empty" hidden>未匹配到结果。请清空搜索或切换分组。</p>
+<details><summary>配套工具、代理与未注册的自动化</summary><p><b>Benny · setup-benny</b>　需 Cursor Automations、Cursor 项目配置、Slack 连接和目标仓库。只在上游存档中</p><p><b>Benny · triage-issue-reports</b>　需 Cursor 自动化、Slack 消息和缺陷分派权限。只在上游存档中</p><p><b>Benny · reproduce-and-fix-issues</b>　需 Cursor 自动化、可复现目标应用、界面控制、仓库和消息权限。只在上游存档中</p><p><b>poteto-agent、comment-sicko</b>　Cursor 自定义代理配置，保留在原始快照。当前宿主可获准使用独立代理时按职责分工</p><p><b>cursor-team-kit</b>　独立插件。上游引用 deslop、control-ui 和 control-cli。使用宿主已有的等效工具并核实真实结果</p><p><b>watch-pr</b>　原工具使用 Bun、commander、gh 及相应授权。本版按服务直接核对，不自动安装 Bun 包</p><p><b>worktree-audit.sh</b>　原工具依赖 Git、Bash、jq 和部分 Cursor 本地目录。本版按指定项目只读列出状态</p><p><b>模型与会话</b>　原版的厂商模型、代理名称、快捷键、历史目录和 Loop 不随插件安装。可用模型、并发、联网、权限均由宿主决定</p></details>
+<p class="hint">本页可离线筛选。标记说明运行条件，不代表设备已经具备权限或软件。点击原文件会打开固定版本的 GitHub 页面。</p></main>
+<script>
+const q=document.querySelector('#q'), group=document.querySelector('#group'), rows=[...document.querySelectorAll('tbody tr')], buttons=[...document.querySelectorAll('button')];
+const kind=document.querySelector('#kind');
+let level='';
+function filter(){
+  const query=q.value.trim().toLowerCase();let count=0;
+  for (const row of rows){
+    row.hidden=Boolean((kind.value && kind.value!==row.dataset.kind) || (level && level!==row.dataset.level) || (group.value && group.value!==row.dataset.group) || !row.textContent.toLowerCase().includes(query));
+    if(!row.hidden) count++;
+  }
+  document.querySelector('#total').textContent=count+' / '+rows.length+' 项';
+  document.querySelector('#empty').hidden=!!count;
+}
+for(const b of buttons)b.onclick=()=>{level=b.dataset.kind; for(const t of buttons){t.classList.toggle('on',t===b);t.setAttribute('aria-pressed',String(t===b))}filter()};
+q.oninput=group.onchange=kind.onchange=filter;filter();
+</script></html>

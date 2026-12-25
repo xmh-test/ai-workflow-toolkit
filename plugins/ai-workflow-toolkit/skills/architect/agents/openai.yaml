@@ -1,0 +1,6 @@
+interface:
+  display_name: "架构比较 · 通用"
+  short_description: "【通用】在编码前比较数据结构、模块职责与调用方接口"
+  default_prompt: "使用 $ai-workflow-toolkit:architect 在编码前比较数据结构、模块职责与调用方接口。"
+policy:
+  allow_implicit_invocation: false

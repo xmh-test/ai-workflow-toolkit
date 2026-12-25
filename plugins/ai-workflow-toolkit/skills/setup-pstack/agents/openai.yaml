@@ -1,0 +1,6 @@
+interface:
+  display_name: "能力配置 · 按需"
+  short_description: "【按需】核对可用模型、执行能力和现有配置，给出角色分配建议"
+  default_prompt: "使用 $ai-workflow-toolkit:setup-pstack 核对可用模型、执行能力和现有配置，给出角色分配建议。"
+policy:
+  allow_implicit_invocation: true

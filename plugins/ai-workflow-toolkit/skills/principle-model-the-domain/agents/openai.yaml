@@ -1,0 +1,6 @@
+interface:
+  display_name: "领域建模 · 通用"
+  short_description: "【通用】状态与分支分散时，建立统一的领域数据结构。查看适用场景和验证方法"
+  default_prompt: "使用 $ai-workflow-toolkit:principle-model-the-domain 状态与分支分散时，建立统一的领域数据结构。"
+policy:
+  allow_implicit_invocation: false
