@@ -1,0 +1,6 @@
+interface:
+  display_name: "重新定义问题"
+  short_description: "用专业术语和相邻领域的案例重新理解问题，核对来源后改写描述"
+  default_prompt: "使用 $ai-workflow-toolkit:reframe 从原始描述中识别专业概念，核对跨领域实例并重新表述问题。"
+policy:
+  allow_implicit_invocation: false

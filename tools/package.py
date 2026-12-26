@@ -13,7 +13,7 @@ def package(dest, root=ROOT):
         for p in paths:
             info = zipfile.ZipInfo(PLUGIN.name + '/' + p.as_posix())
             info.create_system = 3
-            info.external_attr = 0o100644 << 16
+            info.external_attr = (0o100755 if p.suffix == '.sh' else 0o100644) << 16
             out.writestr(info, (root / p).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(dest) as check:
         require(check.testzip() is None and len(check.namelist()) == len(paths), '压缩包校验失败')

@@ -1,0 +1,6 @@
+interface:
+  display_name: "打磨提示词"
+  short_description: "从原始材料、专业方法和独立验收依据出发，改写任务提示词"
+  default_prompt: "使用 $ai-workflow-toolkit:sharpen 打磨这条任务描述，保留原有范围，只给改写建议和新提示词。"
+policy:
+  allow_implicit_invocation: false

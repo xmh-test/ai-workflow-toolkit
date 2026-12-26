@@ -1,0 +1,6 @@
+interface:
+  display_name: "进度与待决事项"
+  short_description: "只读汇总本轮进展、验证结果和仍需你决定的事项，附上必要依据"
+  default_prompt: "使用 $ai-workflow-toolkit:ketchup 汇总这轮进展，列出需要我决定的事项和你的建议。"
+policy:
+  allow_implicit_invocation: false

@@ -13,6 +13,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = Path("plugins/ai-workflow-toolkit")
 RECORD = PLUGIN / "UPSTREAM.md"
+LOG_FILES = {PLUGIN / 'skills/work-quality/scripts/log.sh',
+             PLUGIN / 'skills/work-quality/references/decision-log-template.tsv'}
 
 
 def require(ok, message):
@@ -39,17 +41,38 @@ def read(root=ROOT):
     require(re.fullmatch(r'https://[A-Za-z0-9.-]+/[\w.-]+/[\w.-]+', fields['仓库'])
             and safe(fields['目录']) and re.fullmatch(r'[\w.][\w./-]*', fields['分支'])
             and re.fullmatch('[0-9a-f]{40}', fields['上游提交']), '请检查 Markdown 来源字段')
-    table = re.findall(r'^\| \[[^\]]+\]\(([^)]+)\) \| `([^`]+)` \| (原文|适配) \|', doc, re.M)
+    table = re.findall(r'^\| \[[^\]]+\]\(([^)]+)\) \| `([^`]+)` \| (原文|正文原文|适配) \|', doc, re.M)
     entries = {}
     for target, path, mode in table:
+        markdown = target.endswith('.md') and path.endswith('.md')
+        helper = (PLUGIN / target in LOG_FILES and mode == '原文' and
+                  PurePosixPath(path).parts[2:] == PurePosixPath(target).parts[2:])
         require(safe(target) and safe(path) and target.startswith('skills/') and
-                path.startswith('skills/') and target.endswith('.md') and path.endswith('.md'),
-                '清单路径异常 ' + target)
+                path.startswith('skills/') and (markdown or helper), '清单路径异常 ' + target)
         require(path not in entries, '重复上游路径 ' + path)
         entries[path] = (PLUGIN / target, mode)
     require(entries and len(set(dest for dest, _ in entries.values())) == len(entries),
             '选用清单空白或重复')
     return fields, entries
+
+
+def synced(entries, files):
+    """Project upstream files into the exact bytes maintained automatically."""
+    result = {}
+    for key, (_, mode) in entries.items():
+        if mode == '适配':
+            continue
+        data = files[key]
+        if mode == '正文原文':
+            header, sep, body = data.partition(b'\n---\n')
+            lines = header.split(b'\n')
+            flag = b'disable-model-invocation: true'
+            require(sep and lines[0] == b'---' and lines.count(flag) == 1,
+                    '上游调用设置变化，请复核 ' + key)
+            lines.remove(flag)
+            data = b'\n'.join(lines) + sep + body
+        result[key] = data
+    return result
 
 
 def verify(root=ROOT):
@@ -58,7 +81,7 @@ def verify(root=ROOT):
     for key, (dest, mode) in entries.items():
         f = root / dest
         require(f.is_file() and f.resolve() == f, '本地条目缺失或重定向 ' + str(dest))
-        if mode == '原文':
+        if mode != '适配':
             raw[key] = f.read_bytes()
     require(raw and digest(raw) == fields['原文校验'], '原文已变化，请先核对上游基准')
     require((root / 'LICENSE').read_bytes() == (root / PLUGIN / 'LICENSE').read_bytes(),
@@ -100,7 +123,8 @@ def snapshot(repo, ref, fields, entries, root=ROOT):
             continue
         header, name = record.decode().split('\t', 1)
         mode, kind, oid = header.split()
-        require(kind == 'blob' and mode == '100644' and name in paths, '上游文件异常 ' + name)
+        expected = '100755' if name.endswith('.sh') else '100644'
+        require(kind == 'blob' and mode == expected and name in paths, '上游文件异常 ' + name)
         files[name] = git(repo, 'cat-file', 'blob', oid)
     require(set(files) == set(paths), '上游缺少文件 ' + str(sorted(set(paths) - set(files))))
     meta = json.loads(files.pop('plugin.json'))
@@ -115,9 +139,8 @@ def compare(repo, ref, fields, entries, root=ROOT):
     old_sha, version, old = snapshot(repo, fields['上游提交'], fields, entries, root)
     require(old_sha == fields['上游提交'] and version == fields['上游版本'] and
             digest(old) == fields['选用校验'], '基准与上游不一致')
-    for k, (dest, mode) in entries.items():
-        if mode == '原文':
-            require((root / dest).read_bytes() == old[k], '原文与固定提交不符 ' + k)
+    for k, expected in synced(entries, old).items():
+        require((root / entries[k][0]).read_bytes() == expected, '原文与固定提交不符 ' + k)
     sha, version, new = snapshot(repo, ref, fields, entries, root)
     changed = [k for k in entries if old[k] != new[k]]
     print(version, sha, '· 选用范围变化', len(changed), '项')
@@ -132,12 +155,12 @@ def stage(root, dest, fields, entries, sha, version, old, new):
     require(not dest.exists() and root not in dest.parents, '请指定工程外尚不存在的候选目录')
     paths = distribution(root)
     doc = (root / RECORD).read_text(encoding='utf-8')
-    raw = {k: new[k] for k, (_, mode) in entries.items() if mode == '原文'}
+    raw = synced(entries, new)
     doc = doc.replace(fields['上游提交'], sha)
     for name, val in [('上游版本', version), ('选用校验', digest(new)), ('原文校验', digest(raw))]:
         doc = doc.replace(f'- {name} `{fields[name]}`', f'- {name} `{val}`')
     report = ['# 上游变更复核', '', fields['上游提交'] + ' → ' + sha, '',
-              '原文已在候选更新。适配文件保留本地内容，请核对差异、引用和依赖。']
+              '原文和正文原文已在候选更新。适配文件保留本地内容，请核对差异、引用和依赖。']
     for k, (target, mode) in entries.items():
         if old[k] == new[k]:
             continue
@@ -152,7 +175,10 @@ def stage(root, dest, fields, entries, sha, version, old, new):
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes((root / path).read_bytes())
     for k, body in raw.items():
-        (dest / entries[k][0]).write_bytes(body)
+        target = dest / entries[k][0]
+        target.write_bytes(body)
+        if target.suffix == '.sh':
+            target.chmod(0o755)
     (dest / RECORD).write_text(doc, encoding='utf-8')
     verify(dest)
     print('已生成独立候选，复核清单见 REVIEW.md。' if old != new else '独立候选已生成，选用文件无变化。')

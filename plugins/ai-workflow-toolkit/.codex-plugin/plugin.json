@@ -1,7 +1,7 @@
 {
   "name": "ai-workflow-toolkit",
-  "version": "0.3.0",
-  "description": "按需核对真实交付物，复盘任务、纠正重复错误和精简工作规则。",
+  "version": "0.4.0",
+  "description": "打磨提示词、重述问题、核验交付物和汇报进度，复盘任务并改进技能。",
   "license": "MIT",
   "author": {
     "name": "AI Workflow Toolkit contributors"
@@ -15,8 +15,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "AI Workflow Toolkit",
-    "shortDescription": "任务自检、经验复盘与技能改进",
-    "longDescription": "在分析、写作、开发等任务中按需核对结果。需要改进工作方式时，可单独复盘任务、检查重复错误或精简技能说明。",
+    "shortDescription": "任务澄清、交付自检、进度汇报与复盘",
+    "longDescription": "改写任务提示词，用专业概念重述问题。为复杂任务设计验证步骤，按需记录决策、核对交付物、汇报进展并复盘错误。",
     "developerName": "AI Workflow Toolkit contributors",
     "category": "Productivity",
     "capabilities": [
@@ -25,7 +25,7 @@
     ],
     "defaultPrompt": [
       "使用 $ai-workflow-toolkit:work-quality 检查交付范围，完成任务并核对实际产物。",
-      "使用 $ai-workflow-toolkit:reflect 复盘本次任务中值得保留的做法，先给建议。",
+      "使用 $ai-workflow-toolkit:sharpen 改写提示词，补充可独立核对的验收方式。",
       "使用 $ai-workflow-toolkit:no-prose 检查技能中重复的规则和可自动验证的要求。"
     ]
   }

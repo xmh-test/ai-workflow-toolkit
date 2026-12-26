@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import re
-from upstream import ROOT, PLUGIN, RECORD, verify, require
+from upstream import ROOT, PLUGIN, RECORD, LOG_FILES, verify, require
 
 MARKET = Path('.agents/plugins/marketplace.json')
 MANIFEST = PLUGIN / '.codex-plugin/plugin.json'
@@ -35,8 +35,9 @@ def check(root=ROOT):
             and re.fullmatch(r'\d+\.\d+\.\d+', manifest['version']), '插件清单不一致')
     paths = {path for path, _ in entries.values()}
     skills = {f for f in paths if f.name == 'SKILL.md'}
-    refs = paths - skills
-    require(len(skills) == 4 and len(refs) == 8, '预期四个入口和八份资料')
+    refs = paths - skills - LOG_FILES
+    require(len(skills) == 7 and len(refs) == 10 and LOG_FILES <= paths,
+            '预期七个入口、十份资料和两份审计工具文件')
     names = {f.parent.name for f in skills}
     shipped = paths | {RECORD, DEFERRED, MANIFEST, PLUGIN / 'LICENSE'}
     for f in skills:
@@ -61,7 +62,10 @@ def check(root=ROOT):
     for f in skills:
         reachable.update(links(root, f))
     require(refs <= reachable, '存在入口未引用的资料 ' + str(refs - reachable))
-    for f in refs | {RECORD, DEFERRED, Path('README.md')}:
+    for f in refs:
+        reachable.update(links(root, f))
+    require(LOG_FILES <= reachable, '审计流程缺少工具引用')
+    for f in (RECORD, DEFERRED, Path('README.md')):
         links(root, f)
     for prompt in manifest['interface']['defaultPrompt']:
         require(any(f'${manifest["name"]}:{name} ' in prompt for name in names), '示例指向未知技能')
@@ -84,6 +88,6 @@ if __name__ == '__main__':
     parser.parse_args()
     try:
         distribution()
-        print('插件校验通过，4 个入口，7 条原则，1 份评估流程。')
+        print('插件校验通过，7 个入口，7 条原则，3 个按需流程。')
     except (ValueError, KeyError, OSError) as exc:
         raise SystemExit(str(exc))

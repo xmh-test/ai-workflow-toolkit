@@ -4,21 +4,21 @@
 
 | 类型 | 上游总数 | 已纳入 | 暂未纳入 |
 |---|---:|---:|---:|
-| 功能技能 | 36 | 4 | 32 |
+| 功能技能 | 36 | 9 | 27 |
 | 原则技能 | 24 | 7 | 17 |
 | 内置流程 | 22 | 1 | 21 |
 
-以下 49 个技能只作记录，不会出现在本地技能菜单中。最后一节的 21 个流程单独统计。使用条件和取舍是本地评估，未纳入的内容没有随插件安装。
+已纳入的 9 个功能技能中，7 个是独立入口，另外 2 个（`figure-it-out`、`show-me-your-work`）由 `work-quality` 按需读取。
 
-## 功能技能（32 个）
+以下 44 个技能只作记录，不会出现在本地技能菜单中。最后一节的 21 个流程单独统计。使用条件和取舍是本地评估，未纳入的内容没有随插件安装。
 
-### 需求澄清与提示词（3 个）
+## 功能技能（27 个）
+
+### 需求澄清与提示词（1 个）
 
 | 上游技能 | 用途 | 暂缓原因或适用条件 |
 |---|---|---|
 | [in-your-own-words](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/in-your-own-words/SKILL.md) | 开工前用自己的话复述目标、问题和期望结果，供用户确认理解。 | 需要开工前单独确认理解时可直接用，简单任务可略过。 |
-| [sharpen](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/sharpen/SKILL.md) | 改写提示词，补足专业方法、原始材料和独立验收方式。 | 适合先打磨提示词再交给其他人执行。原文可独立使用。 |
-| [reframe](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/reframe/SKILL.md) | 找出用户描述对应的专业概念，借鉴其他领域的方案重新表述问题。 | 需要跨领域检索并逐一核实来源，适合概念探索。 |
 
 ### AI 复盘与技能改进（1 个）
 
@@ -61,12 +61,11 @@
 | [architect](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/architect/SKILL.md) | 编码前先明确调用方式、核心类型、模块边界与接口。 | 适合接口与模块设计，上游在方案有争议时会调用 arena。 |
 | [typescript-best-practices](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/typescript-best-practices/SKILL.md) | 在 TypeScript 和 TSX 中落实类型设计和代码实践。 | 仅面向 TypeScript 和 TSX 项目。 |
 
-### 工作流与配置（3 个）
+### 工作流与配置（2 个）
 
 | 上游技能 | 用途 | 暂缓原因或适用条件 |
 |---|---|---|
-| [poteto-help](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-help/SKILL.md) | 按目标介绍适用技能、原则或流程，并给出调用示例。 | 原版面向全量目录和 Cursor 命令，当前四个入口已有使用说明。 |
-| [figure-it-out](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/figure-it-out/SKILL.md) | 现有流程无法覆盖任务时，为本次任务设计可复查的执行步骤。 | 适合需独立设计流程、实验和决策记录的复杂项目。 |
+| [poteto-help](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-help/SKILL.md) | 按目标介绍适用技能、原则或流程，并给出调用示例。 | 原版面向全量目录和 Cursor 命令，当前七个入口已有使用说明。 |
 | [setup-pstack](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/setup-pstack/SKILL.md) | 检测可用模型，为不同工作角色配置模型与推理预算。 | 写入 Cursor 的角色与模型配置，当前插件不接管模型选择。 |
 
 ### 多代理协作（2 个）
@@ -76,14 +75,12 @@
 | [arena](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/arena/SKILL.md) | 让多个代理独立完成同一任务，比较结果并合并各方案的优点。 | 需要相互隔离的候选环境，主观评选还需独立评审。 |
 | [swarm](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/swarm/SKILL.md) | 将任务分片、并行检查或竞赛，汇总各代理结果。 | 依赖可用的并行代理和隔离工作区，原版使用 Cursor 云代理。 |
 
-### 进度与交接（4 个）
+### 进度与交接（2 个）
 
 | 上游技能 | 用途 | 暂缓原因或适用条件 |
 |---|---|---|
 | [recall](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/recall/SKILL.md) | 从多次会话和共享记录中恢复某个主题的近期进展。 | 需要用户授权的跨会话记录，并需替换 Cursor 历史目录。 |
-| [ketchup](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/ketchup/SKILL.md) | 汇总本次会话自上条用户消息以来的进展和待决定事项。 | 适合在长会话中多次查看进展和待决事项。 |
 | [ketchup-video](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/ketchup-video/SKILL.md) | 把本轮进展做成带字幕的短视频，另列待决定事项。 | 需先取得进展材料，并能渲染、检查视频。 |
-| [show-me-your-work](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/show-me-your-work/SKILL.md) | 把重要决策、依据、证据和结果记入可供事后复查的表格。 | 适合需要留存可供复核的 TSV 决策记录的长任务。 |
 
 ### 写作与表达（3 个）
 
@@ -137,7 +134,7 @@
 
 ## 内置流程（21 个）
 
-上游将这些步骤放在 `poteto-mode/playbooks/` 下。当前只保留了 `eval`，通过 `no-prose` 使用。下列流程没有独立技能入口。
+上游的 `poteto-mode/playbooks/` 中只选用 `eval`，通过 `no-prose` 使用。另两个本地流程在上游属于功能技能，已计入上表第一行。
 
 | 分类 | 上游流程 | 用途 |
 |---|---|---|
