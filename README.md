@@ -6,15 +6,14 @@
 
 ### 从 GitHub 安装（推荐）
 
-请先安装 Git 和支持 `codex plugin` 的 Codex CLI。以下命令通过 HTTPS 读取公开仓库的 `main` 分支，无需登录 GitHub、配置 SSH 密钥或手动克隆仓库。
+请先安装 Git 和支持 `codex plugin` 的 Codex CLI。依次执行以下两条命令，第一条添加插件市场，第二条安装插件。
 
 ```sh
-codex plugin marketplace add https://github.com/xmh-test/ai-workflow-toolkit.git --ref main
+codex plugin marketplace add xmh-test/ai-workflow-toolkit
 codex plugin add ai-workflow-toolkit@ai-workflow-local
-codex plugin list
 ```
 
-`ai-workflow-local` 是仓库定义的插件市场名。使用 `codex plugin marketplace list --json` 可确认该市场的来源为 `git`，地址指向上面的 GitHub 仓库。
+Codex 会将 `所有者/仓库名` 简写解析为 GitHub 的 HTTPS 地址，读取仓库的默认分支（当前为 `main`）。安装此公开插件无需登录 GitHub 或配置 SSH 密钥。`ai-workflow-local` 是仓库定义的插件市场名。
 
 ### 从本地目录安装（备用）
 
@@ -23,22 +22,22 @@ codex plugin list
 ```sh
 codex plugin marketplace add .
 codex plugin add ai-workflow-toolkit@ai-workflow-local
-codex plugin list
 ```
 
 ### 更新从 GitHub 安装的插件
 
-先刷新该市场的 `main` 分支快照，再从新快照安装插件并查看版本。此前通过 SSH 添加的市场仍使用原地址，更新时需要可用的 GitHub SSH 密钥。
+先刷新该市场的快照，再从新快照安装插件。此前通过 SSH 添加的市场仍使用原地址，更新时需要可用的 GitHub SSH 密钥。
 
 ```sh
 codex plugin marketplace upgrade ai-workflow-local
 codex plugin add ai-workflow-toolkit@ai-workflow-local
-codex plugin list
 ```
 
 ### 验证安装
 
-在 `codex plugin list` 的输出中确认 `ai-workflow-toolkit@ai-workflow-local` 显示 `installed, enabled`。然后新建 Codex 对话，输入以下示例。
+运行 `codex plugin list` 查看版本，确认 `ai-workflow-toolkit@ai-workflow-local` 显示 `installed, enabled`。如需核对安装来源，运行 `codex plugin marketplace list --json` 查看 `ai-workflow-local` 对应的地址。
+
+新建 Codex 对话，输入以下示例。
 
 ```text
 $ai-workflow-toolkit:work-quality 已支付订单金额为 132.40、89.10、28.50 元，另有一笔已退款订单 17.55 元。草稿写着已支付 4 笔，共 267.55 元。请只统计已支付订单，核对草稿并说明差异。
