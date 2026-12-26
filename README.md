@@ -4,13 +4,47 @@
 
 ## 安装
 
-完整解压，保留隐藏目录，在本文件所在目录执行。安装后保留该目录。
+### 从 GitHub 安装（推荐）
+
+需要支持 `codex plugin` 的 Codex CLI、Git 和仓库读取权限。以下命令通过 SSH 读取 `main` 分支，请先确认本机已配置 GitHub SSH 密钥。无需手动克隆仓库。
+
+```sh
+codex plugin marketplace add git@github.com:xmh-test/ai-workflow-toolkit.git --ref main
+codex plugin add ai-workflow-toolkit@ai-workflow-local
+codex plugin list
+```
+
+`ai-workflow-local` 是仓库定义的插件市场名。使用 `codex plugin marketplace list --json` 可确认该市场的来源为 `git`，地址指向上面的 GitHub 仓库。
+
+### 从本地目录安装（备用）
+
+两种安装方式共用同一个市场名，任选一种即可。使用压缩包时完整解压，保留隐藏目录 `.agents`。在本文件所在目录执行以下命令，安装后保留该目录。
 
 ```sh
 codex plugin marketplace add .
 codex plugin add ai-workflow-toolkit@ai-workflow-local
 codex plugin list
 ```
+
+### 更新从 GitHub 安装的插件
+
+先刷新该市场的 `main` 分支快照，再从新快照安装插件并查看版本。
+
+```sh
+codex plugin marketplace upgrade ai-workflow-local
+codex plugin add ai-workflow-toolkit@ai-workflow-local
+codex plugin list
+```
+
+### 验证安装
+
+在 `codex plugin list` 的输出中确认 `ai-workflow-toolkit@ai-workflow-local` 显示 `installed, enabled`。然后新建 Codex 对话，输入以下示例。
+
+```text
+$ai-workflow-toolkit:work-quality 已支付订单金额为 132.40、89.10、28.50 元，另有一笔已退款订单 17.55 元。草稿写着已支付 4 笔，共 267.55 元。请只统计已支付订单，核对草稿并说明差异。
+```
+
+预期结果为已支付 3 笔，共 250.00 元。草稿多计 1 笔、17.55 元，差额与退款金额一致。
 
 ## 使用
 
