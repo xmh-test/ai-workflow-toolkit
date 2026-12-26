@@ -1,12 +1,31 @@
 ---
 name: correct
-description: "从已复现的重复错误建立约束和可验证的回归检查"
+description: "Find mistakes agents keep repeating. Prove each proposed check catches a real past mistake and allows a valid example."
 ---
 
-# 防止同类错误重现
+# Correct
 
-从用户给出的纠正、当前变更、可用评审记录与回归样例归类。把出现至少两次的模式和单次现象区分开，每条附可定位证据。单次严重问题可先按缺陷处理，不擅自推广为全局规则。
+The operator keeps correcting agents for the same mistakes. For a review or proposal, report the evidence and suggested checks only. Apply fixes only within the authorized scope.
 
-按成本和覆盖范围依次考虑消除重复状态或入口、让无效状态无法构造、增加边界校验与定位明确的错误、补行为回归。只有仍需判断的内容进入说明。仅要求审查时列出建议和反例即可。
+For code, use the repository guidance below. For data, documents or workflows, trace the [first wrong step](../poteto-mode/references/principle-fix-root-causes.md) and apply the same order to source data, templates, validation and examples.
 
-获准实现时用真实旧问题或最小等价样例先证明检查会失败，再修复、复跑，并加入一个应放行的对照。对照本地与 CI 命令，未运行部分如实说明。输出问题、执行约束、触发样例、通过对照和遗留缺口的对应关系。不要自动提交或变更仓库政策。
+## Find the mistake classes
+
+First, read the relevant examples, corrections and available history in scope. Group the mistakes into classes. A class counts once it has happened twice. Cite both occurrences.
+
+## Fix each class at the highest level that works
+
+1. **Eliminate it with architecture.** Give each piece of state one owner and each task one supported way. Hide internals so the wrong import fails. Replace hand-synced lists with one source of truth. Delete old ways and dead code an agent would copy.
+2. **Enforce it with types so the bad state can't be written.** If bad code still compiles, add a lint or CI check whose error names the file, type, or function to use instead. If the pattern is already common, fail only when a change adds more.
+3. **Test the behavior.** Fix or delete any test that still passes when the behavior it checks breaks, or that fails when only the internals change.
+4. **Write docs or agent rules last, only for judgment calls.** Nothing fails when an agent skips them.
+
+## Fix and prove
+
+Start with the most frequent classes. Prove each new check fails on a real past mistake and passes on a legitimate input. Report checks you could not run. Do not commit, publish or change project policy by default.
+
+## Keep the rule table small
+
+Pair each rule with what enforces it in the report. If the rule was already there and nothing enforces it, fix it at the highest level that works. [Encode lessons in structure](../poteto-mode/references/principle-encode-lessons-in-structure.md) before adding prose.
+
+**Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.

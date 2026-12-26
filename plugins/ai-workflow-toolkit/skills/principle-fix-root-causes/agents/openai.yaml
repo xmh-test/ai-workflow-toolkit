@@ -1,6 +1,0 @@
-interface:
-  display_name: "定位根因"
-  short_description: "从现象向前追踪第一处偏差，查证形成错误的机制。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-fix-root-causes 从现象向前追踪第一处偏差，查证形成错误的机制。"
-policy:
-  allow_implicit_invocation: false

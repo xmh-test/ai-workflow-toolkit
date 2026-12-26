@@ -1,6 +1,0 @@
-interface:
-  display_name: "精简文字"
-  short_description: "清理模板化措辞和重复内容，保留原意、条款及数据。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:unslop 清理模板化措辞和重复内容，保留原意、条款及数据。"
-policy:
-  allow_implicit_invocation: false

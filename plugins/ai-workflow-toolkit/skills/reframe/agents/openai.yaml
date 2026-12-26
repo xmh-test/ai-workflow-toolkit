@@ -1,6 +1,0 @@
-interface:
-  display_name: "核实专业术语"
-  short_description: "从相邻领域找到专业术语，核查出处并重写需求。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:reframe 从相邻领域找到专业术语，核查出处并重写需求。"
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "从第一性原理重新设计"
-  short_description: "需求改变时检查旧前提是否仍成立，比较从头设计的结构"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-redesign-from-first-principles 需求改变时检查旧前提是否仍成立，比较从头设计的结构。"
-policy:
-  allow_implicit_invocation: false

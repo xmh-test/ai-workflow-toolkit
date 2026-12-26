@@ -1,6 +1,6 @@
 interface:
   display_name: "工作模式"
-  short_description: "按任务选择原则、专项技能与流程，核实交付证据。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:poteto-mode 按任务选择原则、专项技能与流程，核实交付证据。"
+  short_description: "按目标和授权推进任务，分步验证关键结果并检查真实交付物"
+  default_prompt: "使用 $ai-workflow-toolkit:poteto-mode 完成这项任务，核验真实结果并标出未验证的部分。"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

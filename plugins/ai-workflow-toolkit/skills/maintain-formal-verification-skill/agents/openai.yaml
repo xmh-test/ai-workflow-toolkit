@@ -1,6 +1,0 @@
-interface:
-  display_name: "更新形式化验证"
-  short_description: "对照实现变化检查模型、性质、工具链与证明是否仍有效"
-  default_prompt: "使用 $ai-workflow-toolkit:maintain-formal-verification-skill 对照实现变化检查模型、性质、工具链与证明是否仍有效。"
-policy:
-  allow_implicit_invocation: false

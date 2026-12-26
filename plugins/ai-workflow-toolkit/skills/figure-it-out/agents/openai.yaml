@@ -1,6 +1,0 @@
-interface:
-  display_name: "设计新流程"
-  short_description: "现有流程不适用时，为复杂任务设计可审计的执行路径。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:figure-it-out 现有流程不适用时，为复杂任务设计可审计的执行路径。"
-policy:
-  allow_implicit_invocation: false

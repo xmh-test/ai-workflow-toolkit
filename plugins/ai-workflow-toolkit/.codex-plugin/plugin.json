@@ -1,24 +1,22 @@
 {
   "name": "ai-workflow-toolkit",
-  "version": "0.1.1",
-  "description": "基于 pstack 的通用工作流。按需选择工程原则、独立验证、工作复盘、技能精简和盲评。",
+  "version": "0.2.0",
+  "description": "按需核对真实交付物，复盘任务、纠正重复错误和精简工作规则。",
   "license": "MIT",
   "author": {
     "name": "AI Workflow Toolkit contributors"
   },
   "keywords": [
-    "pstack",
     "workflow",
-    "principles",
-    "review",
-    "evaluation",
+    "verification",
+    "reflection",
     "skills"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "AI Workflow Toolkit",
-    "shortDescription": "通用工程原则、任务执行与技能持续改进",
-    "longDescription": "适用于代码、文档、调查与日常工作。原版和本地适配分别管理。通过 poteto-mode 选择流程，poteto-help 查看依赖。",
+    "shortDescription": "任务自检、经验复盘与技能改进",
+    "longDescription": "在分析、写作、开发等任务中按需核对结果。需要改进工作方式时，可单独复盘任务、检查重复错误或精简技能说明。",
     "developerName": "AI Workflow Toolkit contributors",
     "category": "Productivity",
     "capabilities": [
@@ -26,9 +24,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "使用 $ai-workflow-toolkit:poteto-help 查看适用的技能，说明哪些需要外部工具。",
-      "使用 $ai-workflow-toolkit:poteto-mode 为这项工作选择合适的流程，按真实产物验证。",
-      "使用 $ai-workflow-toolkit:reflect 复盘本次纠正，只给可复用的改进建议。"
+      "使用 $ai-workflow-toolkit:poteto-mode 检查交付范围，完成任务并核对实际产物。",
+      "使用 $ai-workflow-toolkit:reflect 复盘本次任务中值得保留的做法，先给建议。",
+      "使用 $ai-workflow-toolkit:no-prose 检查技能中重复的规则和可自动验证的要求。"
     ]
   }
 }

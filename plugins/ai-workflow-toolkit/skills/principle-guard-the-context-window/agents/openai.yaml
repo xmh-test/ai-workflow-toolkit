@@ -1,6 +1,0 @@
-interface:
-  display_name: "控制上下文"
-  short_description: "处理长文件和多阶段任务时划分范围，保留关键信息。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-guard-the-context-window 处理长文件和多阶段任务时划分范围，保留关键信息。"
-policy:
-  allow_implicit_invocation: false

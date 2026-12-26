@@ -1,6 +1,0 @@
-interface:
-  display_name: "先复现后修复"
-  short_description: "局部测试成本可控时先运行失败样例，再修复并复跑。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:tdd 局部测试成本可控时先运行失败样例，再修复并复跑。"
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "技能导航"
-  short_description: "根据要交付的结果推荐技能、查看流程与限制。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:poteto-help 根据要交付的结果推荐技能、查看流程与限制。"
-policy:
-  allow_implicit_invocation: false

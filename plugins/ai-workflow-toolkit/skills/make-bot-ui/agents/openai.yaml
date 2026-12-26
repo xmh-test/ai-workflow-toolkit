@@ -1,6 +1,0 @@
-interface:
-  display_name: "Grok Bot 页面交接"
-  short_description: "为通过 Webhook 唤起 Grok Bot 的页面准备交接与本地设计"
-  default_prompt: "使用 $ai-workflow-toolkit:make-bot-ui 为通过 Webhook 唤起 Grok Bot 的页面准备交接与本地设计。"
-policy:
-  allow_implicit_invocation: false

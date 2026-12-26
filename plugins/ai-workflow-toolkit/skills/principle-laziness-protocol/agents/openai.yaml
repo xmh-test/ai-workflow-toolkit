@@ -1,6 +1,0 @@
-interface:
-  display_name: "最小必要改动"
-  short_description: "控制修改规模，先判断能否删去多余代码或步骤。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-laziness-protocol 控制修改规模，先判断能否删去多余代码或步骤。"
-policy:
-  allow_implicit_invocation: false

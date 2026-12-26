@@ -1,6 +1,0 @@
-interface:
-  display_name: "并行分工"
-  short_description: "将工作拆成互不干扰的分片，核对每份报告与汇总结论。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:swarm 将工作拆成互不干扰的分片，核对每份报告与汇总结论。"
-policy:
-  allow_implicit_invocation: false

@@ -1,6 +1,0 @@
-interface:
-  display_name: "优化任务描述"
-  short_description: "结合原始材料、专业方法与独立验收依据改写提示词。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:sharpen 结合原始材料、专业方法与独立验收依据改写提示词。"
-policy:
-  allow_implicit_invocation: false

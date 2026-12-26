@@ -1,6 +1,0 @@
-interface:
-  display_name: "讲解原理"
-  short_description: "用实现路径与决策证据说明一个概念或系统。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:teach 用实现路径与决策证据说明一个概念或系统。"
-policy:
-  allow_implicit_invocation: false

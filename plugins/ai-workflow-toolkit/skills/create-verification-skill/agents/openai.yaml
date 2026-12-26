@@ -1,6 +1,0 @@
-interface:
-  display_name: "建立项目验证技能"
-  short_description: "按真实用户流程生成可复跑的项目验证技能与功能索引。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:create-verification-skill 按真实用户流程生成可复跑的项目验证技能与功能索引。"
-policy:
-  allow_implicit_invocation: false

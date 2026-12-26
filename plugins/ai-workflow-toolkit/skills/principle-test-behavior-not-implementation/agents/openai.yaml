@@ -1,6 +1,0 @@
-interface:
-  display_name: "验证可观察行为"
-  short_description: "选用外部可观察结果，让内部重构不破坏正确的测试。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-test-behavior-not-implementation 选用外部可观察结果，让内部重构不破坏正确的测试。"
-policy:
-  allow_implicit_invocation: false

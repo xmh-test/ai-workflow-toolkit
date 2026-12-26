@@ -1,6 +1,0 @@
-interface:
-  display_name: "技术写作"
-  short_description: "按读者与任务组织技术文档、教程、参考和变更说明。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:technical-writing 按读者与任务组织技术文档、教程、参考和变更说明。"
-policy:
-  allow_implicit_invocation: false

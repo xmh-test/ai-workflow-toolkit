@@ -1,6 +1,0 @@
-interface:
-  display_name: "注释审查"
-  short_description: "独立核实冗余注释、过时描述和可执行约束。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:no-comments 独立核实冗余注释、过时描述和可执行约束。"
-policy:
-  allow_implicit_invocation: false

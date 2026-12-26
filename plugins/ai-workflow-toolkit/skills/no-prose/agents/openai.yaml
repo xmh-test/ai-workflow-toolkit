@@ -1,6 +1,6 @@
 interface:
   display_name: "精简技能规则"
-  short_description: "识别重复说明、可机械执行规则及依赖判断的指令。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:no-prose 识别重复说明、可机械执行规则及依赖判断的指令。"
+  short_description: "审查技能与工作说明，把重复文字和可自动检查的要求分开处理"
+  default_prompt: "使用 $ai-workflow-toolkit:no-prose 审查这份技能说明，指出可删减的文字和需要保留的判断。"
 policy:
   allow_implicit_invocation: false

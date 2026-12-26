@@ -1,6 +1,0 @@
-interface:
-  display_name: "边界校验"
-  short_description: "在配置、命令行及外部输入边界处理校验和错误。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-boundary-discipline 在配置、命令行及外部输入边界处理校验和错误。"
-policy:
-  allow_implicit_invocation: false

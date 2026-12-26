@@ -1,6 +1,0 @@
-interface:
-  display_name: "降低理解成本"
-  short_description: "让维护者少追踪隐式状态、层层转发与过长作用域。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:principle-minimize-reader-load 让维护者少追踪隐式状态、层层转发与过长作用域。"
-policy:
-  allow_implicit_invocation: false

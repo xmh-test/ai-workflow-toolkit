@@ -1,6 +1,6 @@
 interface:
   display_name: "复盘经验"
-  short_description: "从当前任务的纠正与遗漏中提出长期有效的改进建议。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:reflect 从当前任务的纠正与遗漏中提出长期有效的改进建议。"
+  short_description: "从本次任务的纠正、遗漏和验证记录中提炼可长期复用的改进建议"
+  default_prompt: "使用 $ai-workflow-toolkit:reflect 复盘这次任务，先列建议和依据，不修改技能。"
 policy:
   allow_implicit_invocation: false

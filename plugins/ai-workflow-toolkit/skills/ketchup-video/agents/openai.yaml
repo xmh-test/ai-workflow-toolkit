@@ -1,6 +1,0 @@
-interface:
-  display_name: "生成进展短片"
-  short_description: "将当前进度和现有证据组织成有字幕的无声短片。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:ketchup-video 将当前进度和现有证据组织成有字幕的无声短片。"
-policy:
-  allow_implicit_invocation: false

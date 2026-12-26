@@ -1,6 +1,0 @@
-interface:
-  display_name: "质疑式审查"
-  short_description: "独立质疑一份变更，用可复现实验筛选真实问题。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:interrogate 独立质疑一份变更，用可复现实验筛选真实问题。"
-policy:
-  allow_implicit_invocation: false

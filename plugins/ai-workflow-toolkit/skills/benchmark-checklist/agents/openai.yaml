@@ -1,6 +1,0 @@
-interface:
-  display_name: "基准测量复核"
-  short_description: "审查性能数据、限制因素、误差及端到端意义。查看适用场景和验证方法"
-  default_prompt: "使用 $ai-workflow-toolkit:benchmark-checklist 审查性能数据、限制因素、误差及端到端意义。"
-policy:
-  allow_implicit_invocation: false

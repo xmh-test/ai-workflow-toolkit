@@ -1,6 +1,0 @@
-interface:
-  display_name: "TypeScript 设计规范"
-  short_description: "审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式"
-  default_prompt: "使用 $ai-workflow-toolkit:typescript-best-practices 审阅或编辑 TypeScript 和 TSX 时选用类型约束与边界模式。"
-policy:
-  allow_implicit_invocation: false
