@@ -26,7 +26,16 @@ codex plugin add ai-workflow-toolkit@ai-workflow-toolkit
 
 ### 从旧市场迁移
 
-如果 `codex plugin list` 显示 `ai-workflow-toolkit@ai-workflow-local`，先按上面的步骤安装新市场中的插件。确认 `ai-workflow-toolkit@ai-workflow-toolkit` 已启用后，再移除旧插件和旧市场。四个技能的调用名保持不变。
+如果 `codex plugin list` 显示 `ai-workflow-toolkit@ai-workflow-local`，先执行上面的两条 GitHub 安装命令。四个技能的调用名保持不变。
+
+如果第一条命令提示旧市场 `ai-workflow-local` 已添加，说明 Codex 复用了旧来源。此时显式指定 `main` 分支，再安装插件。
+
+```sh
+codex plugin marketplace add xmh-test/ai-workflow-toolkit --ref main
+codex plugin add ai-workflow-toolkit@ai-workflow-toolkit
+```
+
+运行 `codex plugin list`，确认新条目 `ai-workflow-toolkit@ai-workflow-toolkit` 显示 `installed, enabled` 后，再移除旧插件和旧市场。
 
 ```sh
 codex plugin remove ai-workflow-toolkit@ai-workflow-local
