@@ -6,10 +6,10 @@
 
 ### 从 GitHub 安装（推荐）
 
-需要支持 `codex plugin` 的 Codex CLI、Git 和仓库读取权限。以下命令通过 SSH 读取 `main` 分支，请先确认本机已配置 GitHub SSH 密钥。无需手动克隆仓库。
+请先安装 Git 和支持 `codex plugin` 的 Codex CLI。以下命令通过 HTTPS 读取公开仓库的 `main` 分支，无需登录 GitHub、配置 SSH 密钥或手动克隆仓库。
 
 ```sh
-codex plugin marketplace add git@github.com:xmh-test/ai-workflow-toolkit.git --ref main
+codex plugin marketplace add https://github.com/xmh-test/ai-workflow-toolkit.git --ref main
 codex plugin add ai-workflow-toolkit@ai-workflow-local
 codex plugin list
 ```
@@ -28,7 +28,7 @@ codex plugin list
 
 ### 更新从 GitHub 安装的插件
 
-先刷新该市场的 `main` 分支快照，再从新快照安装插件并查看版本。
+先刷新该市场的 `main` 分支快照，再从新快照安装插件并查看版本。此前通过 SSH 添加的市场仍使用原地址，更新时需要可用的 GitHub SSH 密钥。
 
 ```sh
 codex plugin marketplace upgrade ai-workflow-local
