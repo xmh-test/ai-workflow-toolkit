@@ -1,7 +1,7 @@
 {
-  "name": "ai-workflow-local",
+  "name": "ai-workflow-toolkit",
   "interface": {
-    "displayName": "AI 工作流 · 本地插件库"
+    "displayName": "AI Workflow Toolkit"
   },
   "plugins": [
     {

@@ -10,10 +10,10 @@
 
 ```sh
 codex plugin marketplace add xmh-test/ai-workflow-toolkit
-codex plugin add ai-workflow-toolkit@ai-workflow-local
+codex plugin add ai-workflow-toolkit@ai-workflow-toolkit
 ```
 
-Codex 会将 `所有者/仓库名` 简写解析为 GitHub 的 HTTPS 地址，读取仓库的默认分支（当前为 `main`）。安装此公开插件无需登录 GitHub 或配置 SSH 密钥。`ai-workflow-local` 是仓库定义的插件市场名。
+Codex 通过 HTTPS 读取公开仓库的默认分支（当前为 `main`），无需登录 GitHub 或配置 SSH 密钥。第二条命令使用 `插件名@市场名` 格式，两个名称都是 `ai-workflow-toolkit`。
 
 ### 从本地目录安装（备用）
 
@@ -21,21 +21,30 @@ Codex 会将 `所有者/仓库名` 简写解析为 GitHub 的 HTTPS 地址，读
 
 ```sh
 codex plugin marketplace add .
-codex plugin add ai-workflow-toolkit@ai-workflow-local
+codex plugin add ai-workflow-toolkit@ai-workflow-toolkit
+```
+
+### 从旧市场迁移
+
+如果 `codex plugin list` 显示 `ai-workflow-toolkit@ai-workflow-local`，先按上面的步骤安装新市场中的插件。确认 `ai-workflow-toolkit@ai-workflow-toolkit` 已启用后，再移除旧插件和旧市场。四个技能的调用名保持不变。
+
+```sh
+codex plugin remove ai-workflow-toolkit@ai-workflow-local
+codex plugin marketplace remove ai-workflow-local
 ```
 
 ### 更新从 GitHub 安装的插件
 
-先刷新该市场的快照，再从新快照安装插件。此前通过 SSH 添加的市场仍使用原地址，更新时需要可用的 GitHub SSH 密钥。
+先刷新该市场的快照，再从新快照安装插件。
 
 ```sh
-codex plugin marketplace upgrade ai-workflow-local
-codex plugin add ai-workflow-toolkit@ai-workflow-local
+codex plugin marketplace upgrade ai-workflow-toolkit
+codex plugin add ai-workflow-toolkit@ai-workflow-toolkit
 ```
 
 ### 验证安装
 
-运行 `codex plugin list` 查看版本，确认 `ai-workflow-toolkit@ai-workflow-local` 显示 `installed, enabled`。如需核对安装来源，运行 `codex plugin marketplace list --json` 查看 `ai-workflow-local` 对应的地址。
+运行 `codex plugin list` 查看版本，确认 `ai-workflow-toolkit@ai-workflow-toolkit` 显示 `installed, enabled`。如需核对安装来源，运行 `codex plugin marketplace list --json` 查看 `ai-workflow-toolkit` 对应的地址。
 
 新建 Codex 对话，输入以下示例。
 
