@@ -9,6 +9,7 @@ from upstream import ROOT, PLUGIN, RECORD, verify, require
 MARKET = Path('.agents/plugins/marketplace.json')
 MANIFEST = PLUGIN / '.codex-plugin/plugin.json'
 SKILLS = PLUGIN / 'skills'
+DEFERRED = PLUGIN / 'DEFERRED.md'
 
 
 def links(root, file):
@@ -37,7 +38,7 @@ def check(root=ROOT):
     refs = paths - skills
     require(len(skills) == 4 and len(refs) == 8, '预期四个入口和八份资料')
     names = {f.parent.name for f in skills}
-    shipped = paths | {RECORD, MANIFEST, PLUGIN / 'LICENSE'}
+    shipped = paths | {RECORD, DEFERRED, MANIFEST, PLUGIN / 'LICENSE'}
     for f in skills:
         name = f.parent.name
         require(f.parent.parent == SKILLS, '技能目录层级错误')
@@ -48,7 +49,7 @@ def check(root=ROOT):
         shipped.add(settings)
         ui = (root / settings).read_text(encoding='utf-8')
         policy = re.findall(r'^  allow_implicit_invocation: (true|false)$', ui, re.M)
-        require(policy == [str(name == 'poteto-mode').lower()] and
+        require(policy == [str(name == 'work-quality').lower()] and
                 f'${manifest["name"]}:{name}' in ui, '调用设置错误 ' + name)
     actual = set()
     for f in (root / PLUGIN).rglob('*'):
@@ -60,7 +61,7 @@ def check(root=ROOT):
     for f in skills:
         reachable.update(links(root, f))
     require(refs <= reachable, '存在入口未引用的资料 ' + str(refs - reachable))
-    for f in refs | {RECORD, Path('README.md')}:
+    for f in refs | {RECORD, DEFERRED, Path('README.md')}:
         links(root, f)
     for prompt in manifest['interface']['defaultPrompt']:
         require(any(f'${manifest["name"]}:{name} ' in prompt for name in names), '示例指向未知技能')

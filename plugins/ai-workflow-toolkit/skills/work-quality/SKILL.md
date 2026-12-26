@@ -1,9 +1,9 @@
 ---
-name: poteto-mode
-description: "Use for multi-step tasks with a concrete deliverable that needs evidence of correctness, or when the user requests poteto-mode. Skip routine questions and simple edits."
+name: work-quality
+description: "Use for multi-step tasks with a concrete deliverable that needs evidence of correctness, or when the user requests work-quality. Skip routine questions and simple edits."
 ---
 
-# Poteto mode
+# Work quality
 
 Identify the user's goal, the smallest change that meets it, and how to verify the result. Respect the requested stopping point. A request for a review or plan authorizes analysis only. Use the project's own requirements for the deliverable.
 

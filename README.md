@@ -16,19 +16,30 @@ codex plugin list
 
 | 入口 | 适合的任务 | 调用方式 |
 |---|---|---|
-| [poteto-mode](plugins/ai-workflow-toolkit/skills/poteto-mode/SKILL.md) | 检查目标、分步执行和核验交付物 | 可自动匹配，也可点名 |
+| [work-quality](plugins/ai-workflow-toolkit/skills/work-quality/SKILL.md)（工作质量自检） | 检查目标、分步执行和核验交付物 | 可自动匹配，也可点名 |
 | [reflect](plugins/ai-workflow-toolkit/skills/reflect/SKILL.md) | 从一次任务中提炼长期有用的改进建议 | 点名 |
 | [correct](plugins/ai-workflow-toolkit/skills/correct/SKILL.md) | 针对重复错误设计能验证的预防措施 | 点名 |
 | [no-prose](plugins/ai-workflow-toolkit/skills/no-prose/SKILL.md) | 审查和精简工作规则，按需评估改动 | 点名 |
 
 ```text
-$ai-workflow-toolkit:poteto-mode 根据这两张表写一份周报，核对关键数字。
+$ai-workflow-toolkit:work-quality 根据这两张表写一份周报，核对关键数字。
 $ai-workflow-toolkit:reflect 复盘刚才的返工，只给建议。
 $ai-workflow-toolkit:correct 这两次导出都漏列了，定位共同原因并给出检查样例。
 $ai-workflow-toolkit:no-prose 审查这份技能，先区分可自动检查的规则与需要判断的规则。
 $ai-workflow-toolkit:no-prose 只用 eval 为两版说明设计对照评估，暂不试跑。
 ```
 
-专业技能继续负责业务规则和格式。七条原则与评估流程按需读取，不单独出现在技能菜单里。
+## 工作原则何时使用
 
-[来源、版本、依赖、改动和同步步骤](plugins/ai-workflow-toolkit/UPSTREAM.md) · [MIT 许可](LICENSE)
+原则按任务需要读取。安装插件不会把 7 条原则设为所有对话的全局规则。`work-quality` 是唯一允许自动匹配的入口，处理多步骤、有明确交付物的任务时也可以直接点名。其他入口能独立查阅相关原则，无需先运行 `work-quality`。
+
+| 入口 | 可直接引用的工作原则 |
+|---|---|
+| `work-quality` | 全部 7 条按需选用，涵盖授权内自主推进、分步验证、上下文管理、追查根因、检验共同假设、将经验转为检查、核实真实产物 |
+| `correct` | 追查根因、将经验转为检查 |
+| `no-prose` | 将经验转为检查。评估规则改动时还可按需读取 `eval` |
+| `reflect` | 没有直接引用原则文件，按自身流程提炼经验和改进建议 |
+
+使用其他专业插件时，原有业务规则与格式仍由专业技能负责。需要同时核对交付物时，可以在同一条请求里点名 `$ai-workflow-toolkit:work-quality` 和专业技能。举例来说，生成测试用例后可以要求重新打开导出文件，核对必填列和用例总数。
+
+[来源、版本、依赖、改动和同步步骤](plugins/ai-workflow-toolkit/UPSTREAM.md) · [暂未纳入的技能与流程](plugins/ai-workflow-toolkit/DEFERRED.md) · [MIT 许可](LICENSE)

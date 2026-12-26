@@ -17,7 +17,7 @@ List every unstructured agent-facing file in scope, including `AGENTS.md`, `CLAU
 
 ## 2. Enforce first and delete dead prose
 
-Apply [Encode Lessons in Structure](../poteto-mode/references/principle-encode-lessons-in-structure.md) before ablating any prose. Keep required output formats and domain constraints intact.
+Apply [Encode Lessons in Structure](../work-quality/references/principle-encode-lessons-in-structure.md) before ablating any prose. Keep required output formats and domain constraints intact.
 
 1. Delete claims that restate code, types, package scripts, or rules an existing linter or compiler check already enforces.
 2. Convert remaining mechanically enforceable claims in scope into types, typed APIs, lints whose error messages name the replacement, or tests. Verify each new check fails on a real violation, then delete the replaced prose completely. Never leave duplicate prose beside the check.

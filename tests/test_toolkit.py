@@ -31,12 +31,17 @@ class ToolkitTests(unittest.TestCase):
         build.check()
         skills = ROOT / SKILLS
         self.assertEqual({p.parent.name for p in skills.rglob('SKILL.md')},
-                         {'poteto-mode', 'reflect', 'correct', 'no-prose'})
-        refs = {p.relative_to(ROOT) for p in (skills / 'poteto-mode/references').glob('*.md')}
+                         {'work-quality', 'reflect', 'correct', 'no-prose'})
+        refdir = SKILLS / 'work-quality/references'
+        refs = {p.relative_to(ROOT) for p in (ROOT / refdir).glob('*.md')}
         self.assertEqual(len(refs), 7)
-        self.assertEqual(build.links(ROOT, SKILLS / 'poteto-mode/SKILL.md'), refs)
-        self.assertIn(SKILLS / 'no-prose/references/eval.md',
-                      build.links(ROOT, SKILLS / 'no-prose/SKILL.md'))
+        self.assertEqual(build.links(ROOT, SKILLS / 'work-quality/SKILL.md'), refs)
+        lessons = refdir / 'principle-encode-lessons-in-structure.md'
+        self.assertEqual(build.links(ROOT, SKILLS / 'correct/SKILL.md'),
+                         {refdir / 'principle-fix-root-causes.md', lessons})
+        self.assertEqual(build.links(ROOT, SKILLS / 'no-prose/SKILL.md'),
+                         {lessons, SKILLS / 'no-prose/references/eval.md'})
+        self.assertFalse(build.links(ROOT, SKILLS / 'reflect/SKILL.md') & refs)
         originals = {p for p, mode in upstream.verify()[1].values() if mode == '原文'}
         self.assertEqual(originals, refs)
         for p in refs:
@@ -44,12 +49,24 @@ class ToolkitTests(unittest.TestCase):
             self.assertIn('name: ' + p.stem + '\n', text)
             self.assertIn('description:', text)
 
+    def test_deferred_catalog_is_separate_from_selection(self):
+        _, included = upstream.verify()
+        doc = (ROOT / build.DEFERRED).read_text(encoding='utf-8')
+        paths = re.findall(r'/blob/[0-9a-f]{40}/[^/]+/(skills/[^)]+\.md)\)', doc)
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertFalse(set(paths) & included.keys())
+        skills = [p for p in paths if p.endswith('/SKILL.md')]
+        self.assertEqual(len(skills), 49)
+        self.assertEqual(sum(p.startswith('skills/principle-') for p in skills), 17)
+        self.assertEqual(len(paths) - len(skills), 21)
+        self.assertIn(build.DEFERRED, build.distribution())
+
     def test_discovery_and_scope(self):
         for file in (ROOT / SKILLS).glob('*/SKILL.md'):
             text = file.read_text(encoding='utf-8')
             self.assertNotRegex(text, r'(?i)\.cursor/|poteto-agent|disable-model-invocation|【(按需|依赖|平台|通用)】')
             ui = (file.parent / 'agents/openai.yaml').read_text(encoding='utf-8')
-            self.assertIn('allow_implicit_invocation: ' + str(file.parent.name == 'poteto-mode').lower(), ui)
+            self.assertIn('allow_implicit_invocation: ' + str(file.parent.name == 'work-quality').lower(), ui)
             desc = json.loads(re.search(r'^  short_description: (.+)$', ui, re.M)[1])
             self.assertTrue(25 <= len(desc) <= 64)
         self.assertNotIn('agent-transcripts/', (ROOT / SKILLS / 'no-prose/references/eval.md').read_text())
@@ -64,13 +81,13 @@ class ToolkitTests(unittest.TestCase):
 
     def test_original_edit_and_extra_skill_are_detected(self):
         root = self.copy()
-        f = next((root / SKILLS / 'poteto-mode/references').glob('*.md'))
+        f = next((root / SKILLS / 'work-quality/references').glob('*.md'))
         old = f.read_bytes()
         f.write_bytes(old + b'\n')
         with self.assertRaisesRegex(ValueError, '原文已变化'):
             build.check(root)
         f.write_bytes(old)
-        (root / SKILLS / 'poteto-mode/references/SKILL.md').write_bytes(old)
+        (root / SKILLS / 'work-quality/references/SKILL.md').write_bytes(old)
         with self.assertRaisesRegex(ValueError, '清单不符'):
             build.check(root)
 

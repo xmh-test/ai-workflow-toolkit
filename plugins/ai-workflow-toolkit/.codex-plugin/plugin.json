@@ -1,6 +1,6 @@
 {
   "name": "ai-workflow-toolkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "按需核对真实交付物，复盘任务、纠正重复错误和精简工作规则。",
   "license": "MIT",
   "author": {
@@ -24,7 +24,7 @@
       "Write"
     ],
     "defaultPrompt": [
-      "使用 $ai-workflow-toolkit:poteto-mode 检查交付范围，完成任务并核对实际产物。",
+      "使用 $ai-workflow-toolkit:work-quality 检查交付范围，完成任务并核对实际产物。",
       "使用 $ai-workflow-toolkit:reflect 复盘本次任务中值得保留的做法，先给建议。",
       "使用 $ai-workflow-toolkit:no-prose 检查技能中重复的规则和可自动验证的要求。"
     ]

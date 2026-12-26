@@ -7,7 +7,7 @@ description: "Find mistakes agents keep repeating. Prove each proposed check cat
 
 The operator keeps correcting agents for the same mistakes. For a review or proposal, report the evidence and suggested checks only. Apply fixes only within the authorized scope.
 
-For code, use the repository guidance below. For data, documents or workflows, trace the [first wrong step](../poteto-mode/references/principle-fix-root-causes.md) and apply the same order to source data, templates, validation and examples.
+For code, use the repository guidance below. For data, documents or workflows, trace the [first wrong step](../work-quality/references/principle-fix-root-causes.md) and apply the same order to source data, templates, validation and examples.
 
 ## Find the mistake classes
 
@@ -26,6 +26,6 @@ Start with the most frequent classes. Prove each new check fails on a real past 
 
 ## Keep the rule table small
 
-Pair each rule with what enforces it in the report. If the rule was already there and nothing enforces it, fix it at the highest level that works. [Encode lessons in structure](../poteto-mode/references/principle-encode-lessons-in-structure.md) before adding prose.
+Pair each rule with what enforces it in the report. If the rule was already there and nothing enforces it, fix it at the highest level that works. [Encode lessons in structure](../work-quality/references/principle-encode-lessons-in-structure.md) before adding prose.
 
 **Reply:** each class with its evidence, the level you picked, and why a higher level didn't work.
